@@ -1122,15 +1122,20 @@ function addRec(en, ro, ur){
   });
   SUBS.forEach(function(sb){ addRec(sb.label, sb.label, SUB_UR[sb.key] || sb.label); });
   GROUPS.forEach(function(g){ addRec(g.en, g.roman, g.ur); });
-  POSTS.forEach(function(p){ if(POST_ALT_EN[p.id]) addRec(POST_ALT_EN[p.id], POST_ALT_RO[p.id], POST_ALT_UR[p.id]); });
+  addPostRecs();
   addRec("All", "Sab", "تمام");
   addRec("Cricket and football stars collage — the site's main banner", "Cricket aur football stars ki collage — site ki main banner tasveer", "کرکٹ اور فٹ بال ستاروں کی کولاج — سائٹ کی مرکزی بینر تصویر");
   for(k in TIME_UR) addRec(TIME_EN[k] || k, k, TIME_UR[k]);
+})();
+function addPostRecs(){
+  if(typeof POSTS==="undefined") return;
+  POSTS.forEach(function(p){ if(POST_ALT_EN[p.id]) addRec(POST_ALT_EN[p.id], POST_ALT_RO[p.id], POST_ALT_UR[p.id]); });
   POSTS.forEach(function(p){
     var e = ENP[p.id], u = URP[p.id];
     if(e && u){ addRec(e.t, p.title, u.t); addRec(e.d, p.dek, u.d); }
   });
-})();
+}
+document.addEventListener("DOMContentLoaded", addPostRecs);
 function swapInto(root, target){
   if(!root) return;
   var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {

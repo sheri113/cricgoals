@@ -30,6 +30,7 @@ var DEMOSUF = {en:"", roman:"", urdu:""};
 var NAVX = {en:["How We Work","Schedule"], roman:["Tareeqa","Schedule"], urdu:["طریقہ","شیڈول"]};
 
 var UI_EN = {
+"Records aur Stats":"Records & Stats","Terms aur Disclaimer":"Terms & Disclaimer",
 "Har wicket. Har goal.":"Every wicket. Every goal.",
 "Cricket aur football ki khabrain, match previews, records aur analysis. Asli reporting, fans ke liye likhi hui.":"Cricket and football news, match previews, records and analysis. Original reporting, written for fans.",
 "Hamare Baare Me":"About Us","Rabta":"Contact",
@@ -426,6 +427,7 @@ var SPORT_UR = {cricket:"کرکٹ",psl:"پی ایس ایل",football:"فٹ با�
 var ALT_UR = {cricket:"کرکٹ اسٹیڈیم میں میچ اور ہجوم",psl:"پی ایس ایل میچ — کرکٹ اسٹیڈیم",football:"بڑا فٹ بال اسٹیڈیم",hockey:"فیلڈ ہاکی میچ",tennis:"ٹینس کھلاڑی سروس کرتے ہوئے",badminton:"بیڈمنٹن کورٹ میں کھلاڑی",kabaddi:"روایتی کھیل اور پہلوان",boxing:"باکسنگ اور ایم ایم اے تربیت",athletics:"ایتھلیٹکس ٹریک پر دوڑ"};
 var TIME_UR = {"3 min parhai":"3 منٹ پڑھائی","4 min parhai":"4 منٹ پڑھائی","5 min parhai":"5 منٹ پڑھائی","6 min parhai":"6 منٹ پڑھائی"};
 var UI_FWD = {
+"Matches":"میچز","Series":"سیریز","Records aur Stats":"ریکارڈز اور اعداد و شمار","Terms aur Disclaimer":"شرائط اور دستبرداری",
 "Har wicket. Har goal.":"ہر وکٹ۔ ہر گول۔",
 "Cricket aur football ki khabrain, match previews, records aur analysis. Asli reporting, fans ke liye likhi hui.":"کرکٹ اور فٹبال کی خبریں، میچ پری ویوز، ریکارڈز اور تجزیے۔ اصل رپورٹنگ، شائقین کے لیے لکھی گئی۔",
 "Sections":"سیکشنز","Company":"کمپنی","Hamare Baare Me":"ہمارے بارے میں","Rabta":"رابطہ","Privacy Policy":"پرائیویسی پالیسی",
@@ -553,6 +555,8 @@ function swapInto(root, target){
   });
 }
 function styleSwitcher(){
+  var _lc=document.getElementById("langCycle");
+  if(_lc) _lc.textContent = LANG==="en" ? "اردو" : LANG==="urdu" ? "Roman Urdu" : "English";
   document.querySelectorAll(".lang-switch button").forEach(function(b){
     var on = b.getAttribute("data-lang") === LANG;
     b.classList.toggle("on", on);
@@ -583,6 +587,11 @@ function setLang(lang){
 }
 document.querySelectorAll(".lang-switch button").forEach(function(b){
   b.addEventListener("click", function(){ setLang(b.getAttribute("data-lang")); });
+});
+var _lc=document.getElementById("langCycle");
+if(_lc) _lc.addEventListener("click", function(){
+  var order=["en","urdu","roman"];
+  setLang(order[(order.indexOf(LANG)+1)%3]);
 });
 
 /* reader: post in the current language */

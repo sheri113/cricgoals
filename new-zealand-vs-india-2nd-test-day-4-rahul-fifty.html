@@ -174,15 +174,12 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
 .cg-foot-bottom{border-top:1px solid #52411A}
 .cg-foot-bottom-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:.85rem;color:#B9AE86}
 @media (max-width:640px){.cg-wordmark{font-size:22px}}
+.cg-langbtn{background:none;border:0;color:#D4AF37;font-size:22px;font-weight:600;cursor:pointer;padding:0;line-height:1.4}
 </style>
 </head>
 <body>
 <header class="site cg-head">
-  <div class="wrap cg-topbar"><div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
-      <button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
-      <button type="button" data-lang="urdu" class="lg-ur" aria-pressed="false">اردو</button>
-    </div><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+  <div class="wrap cg-topbar"><button type="button" class="cg-langbtn" onclick="cycleLang(this)" aria-label="Language">اردو</button><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
   <div class="wrap cg-mast">
     <a class="cg-brand" href="https://cricgoals.online/" aria-label="CricGoals — home">
       <svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -220,8 +217,9 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
       <div>
         <h4>Sections</h4>
         <ul>
-          <li><a href="https://cricgoals.online/#sec-cricket">Cricket</a></li>
-          <li><a href="https://cricgoals.online/#sec-football">Football</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Matches</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Series</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Records &amp; Stats</a></li>
         </ul>
       </div>
       <div>
@@ -230,15 +228,17 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
           <li><a href="https://cricgoals.online/about">About Us</a></li>
           <li><a href="https://cricgoals.online/contact">Contact</a></li>
           <li><a href="https://cricgoals.online/privacy">Privacy Policy</a></li>
+          <li><a href="https://cricgoals.online/terms">Terms &amp; Disclaimer</a></li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span><span>Sheryar Khan</span></div></div>
+  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span></div></div>
 </footer>
 <script>
 var POST_TEXT = {"en": {"title": "New Zealand vs India 2nd Test Day 4: Rahul fifty keeps record chase alive", "dek": "Rachin Ravindra's 120 set India a daunting 418, but KL Rahul's unbeaten fifty kept the visitors alive heading into a tense final day in Christchurch.", "body": "<p><strong>CHRISTCHURCH:</strong> India closed day four of the second Test on 115 for one, needing 303 more runs to complete a record chase of 418 against New Zealand at Hagley Oval, with nine wickets in hand.</p><p>New Zealand had declared their second innings on 307 for five after Rachin Ravindra's 120 and Daryl Mitchell's unbeaten 76 powered a fourth-wicket stand of 164. Ravindra brought up his hundred off 157 balls before falling to the last ball before lunch, while Mitchell survived a chance on 18 when an edge flew between wicketkeeper Rishabh Pant and first slip. Jasprit Bumrah and Washington Sundar took two wickets each as the hosts added 174 runs in 29 overs on the day.</p><p>India lost Yashasvi Jaiswal for 22, caught behind off Nathan Smith, but KL Rahul dug in for an unbeaten 50 off 145 balls and Devdutt Padikkal finished on 36 not out in an unbroken stand of 72. Strong winds gusting to around 90 kilometres an hour buffeted the ground through the day, and rain is forecast for the final day, which could decide the series after the drawn first Test in Wellington.</p><p class='src-line'>Sources: Blackcaps scorecard, Prothom Alo, Cricket World.</p>", "alt": "India's KL Rahul bats against New Zealand on day four of the second Test at Hagley Oval in Christchurch.", "cap": "© AFP", "kicker": "Cricket • India tour of New Zealand", "back": "← Back to Cricgoals", "reports": ""}, "roman": {"title": "New Zealand vs India 2nd Test Day 4: Rahul ki fifty ne record chase zinda rakha", "dek": "Rachin Ravindra ke 120 runs ne India ko 418 ka mushkil target diya, lekin KL Rahul ki not-out fifty ne visitors ko Christchurch me aakhri din se pehle zinda rakha.", "body": "<p><strong>CHRISTCHURCH:</strong> India ne doosre Test ke chauthe din ka ikhtitam 115 for one par kiya — Hagley Oval me New Zealand ke khilaf 418 ke record chase ke liye ab 303 runs aur chahiye, nau wickets baqi hain.</p><p>New Zealand ne apni doosri innings 307 for five par declare ki thi — Rachin Ravindra ke 120 aur Daryl Mitchell ke 76 not out ne chauthi wicket ke liye 164 runs ki partnership banayi. Ravindra ne 157 balls par apni century mukammal ki aur lunch se pehle aakhri ball par out hue, jabke Mitchell 18 runs par bach gaye jab un ka edge wicketkeeper Rishabh Pant aur first slip ke darmiyan se guzar gaya. Jasprit Bumrah aur Washington Sundar ne do do wickets leen, hosts ne din me 29 overs me 174 runs joray.</p><p>India ne Yashasvi Jaiswal ko 22 runs par khoya — Nathan Smith ki ball par caught behind — lekin KL Rahul 145 balls par 50 not out par jamay rahe aur Devdutt Padikkal 36 not out par din khatam kar gaye, 72 runs ki na-tuti partnership ke saath. Din bhar takreeban 90 kilometre fi ghanta ki tez hawa chalti rahi, aur aakhri din barish ki peshgoi hai — Wellington ke drawn pehle Test ke baad yahi din series ka faisla kar sakta hai.</p><p class='src-line'>Sources: Blackcaps scorecard, Prothom Alo, Cricket World.</p>", "alt": "India ke KL Rahul Christchurch ke Hagley Oval me doosre Test ke chauthe din New Zealand ke khilaf batting kar rahe hain.", "cap": "© AFP", "kicker": "Cricket • India tour of New Zealand", "back": "← Back to Cricgoals", "reports": ""}, "urdu": {"title": "نیوزی لینڈ بمقابلہ بھارت دوسرا ٹیسٹ چوتھا دن: راہول کی ففٹی نے ریکارڈ چیز زندہ رکھا", "dek": "راچن رویندرا کے 120 رنز نے انڈیا کو 418 کا مشکل ہدف دیا، لیکن کے ایل راہول کی ناٹ آؤٹ ففٹی نے مہمانوں کو کرائسٹ چرچ میں آخری دن سے پہلے زندہ رکھا۔", "body": "<p><strong>کرائسٹ چرچ:</strong> انڈیا نے دوسرے ٹیسٹ کے چوتھے دن کا اختتام 115 فار ون پر کیا — ہیگلے اوول میں نیوزی لینڈ کے خلاف 418 کے ریکارڈ چیز کے لیے اب 303 رنز اور چاہییں، نو وکٹیں باقی ہیں۔</p><p>نیوزی لینڈ نے اپنی دوسری اننگز 307 فار فائیو پر ڈکلیئر کی تھی — راچن رویندرا کے 120 اور ڈیرل مچل کے 76 ناٹ آؤٹ نے چوتھی وکٹ کے لیے 164 رنز کی شراکت بنائی۔ رویندرا نے 157 گیندوں پر اپنی سنچری مکمل کی اور لنچ سے پہلے آخری گیند پر آؤٹ ہوئے، جبکہ مچل 18 رنز پر بچ گئے جب ان کا ایج وکٹ کیپر رشبھ پنت اور فرسٹ سلپ کے درمیان سے گزر گیا۔ جسپریت بمرا اور واشنگٹن سندر نے دو دو وکٹیں لیں، میزبانوں نے دن میں 29 اوورز میں 174 رنز جوڑے۔</p><p>انڈیا نے یشسوی جیسوال کو 22 رنز پر کھویا — نیتھن سمتھ کی گیند پر کاٹ بی ہائنڈ — لیکن کے ایل راہول 145 گیندوں پر 50 ناٹ آؤٹ پر جمے رہے اور دیودت پڈیکل 36 ناٹ آؤٹ پر دن ختم کر گئے، 72 رنز کی ناٹوٹی شراکت کے ساتھ۔ دن بھر تقریباً 90 کلومیٹر فی گھنٹہ کی تیز ہوا چلتی رہی، اور آخری دن بارش کی پیش گوئی ہے — ویلنگٹن کے ڈرا پہلے ٹیسٹ کے بعد یہی دن سیریز کا فیصلہ کر سکتا ہے۔</p><p class='src-line'>ذرائع: Blackcaps scorecard، Prothom Alo، Cricket World۔</p>", "alt": "بھارت کے کے ایل راہول کرائسٹ چرچ کے ہیگلے اوول میں دوسرے ٹیسٹ کے چوتھے دن نیوزی لینڈ کے خلاف بیٹنگ کر رہے ہیں۔", "cap": "© AFP", "kicker": "کرکٹ • بھارت کا نیوزی لینڈ دورہ", "back": "← کرکگولز پر واپس", "reports": ""}};
 var LANG = 'en';
+function cycleLang(b){ var order=['en','urdu','roman']; var n=order[(order.indexOf(LANG)+1)%3]; setLang(n); b.textContent = n==='urdu' ? 'Roman Urdu' : n==='roman' ? 'English' : 'اردو'; }
 function setLang(l){
   LANG = l;
   var t = l === 'en' ? null : POST_TEXT[l];

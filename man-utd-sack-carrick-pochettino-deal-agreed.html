@@ -174,15 +174,12 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
 .cg-foot-bottom{border-top:1px solid #52411A}
 .cg-foot-bottom-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:.85rem;color:#B9AE86}
 @media (max-width:640px){.cg-wordmark{font-size:22px}}
+.cg-langbtn{background:none;border:0;color:#D4AF37;font-size:22px;font-weight:600;cursor:pointer;padding:0;line-height:1.4}
 </style>
 </head>
 <body>
 <header class="site cg-head">
-  <div class="wrap cg-topbar"><div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
-      <button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
-      <button type="button" data-lang="urdu" class="lg-ur" aria-pressed="false">اردو</button>
-    </div><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+  <div class="wrap cg-topbar"><button type="button" class="cg-langbtn" onclick="cycleLang(this)" aria-label="Language">اردو</button><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
   <div class="wrap cg-mast">
     <a class="cg-brand" href="https://cricgoals.online/" aria-label="CricGoals — home">
       <svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -222,8 +219,9 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
       <div>
         <h4>Sections</h4>
         <ul>
-          <li><a href="https://cricgoals.online/#sec-cricket">Cricket</a></li>
-          <li><a href="https://cricgoals.online/#sec-football">Football</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Matches</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Series</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Records &amp; Stats</a></li>
         </ul>
       </div>
       <div>
@@ -232,15 +230,17 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
           <li><a href="https://cricgoals.online/about">About Us</a></li>
           <li><a href="https://cricgoals.online/contact">Contact</a></li>
           <li><a href="https://cricgoals.online/privacy">Privacy Policy</a></li>
+          <li><a href="https://cricgoals.online/terms">Terms &amp; Disclaimer</a></li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span><span>Sheryar Khan</span></div></div>
+  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span></div></div>
 </footer>
 <script>
 var POST_TEXT = {"en": {"title": "Man Utd confirm Mauricio Pochettino as new head coach — starts 18 Nov", "dek": "Manchester United officially confirm Mauricio Pochettino as their new head coach on a two-and-a-half-year deal — he takes charge on 18 Nov after the USA's Haiti games, with Liverpool at Anfield first up on 22 Nov.", "body": "<p>Manchester United have officially confirmed Mauricio Pochettino as their new men's head coach. The club announced the appointment on Friday, 13 Nov, a day after sacking Michael Carrick, with United 18th in the Premier League. Pochettino has agreed a two-and-a-half-year contract until 2029. The club said it has reached an agreement with US Soccer for Pochettino and his staff to be released after their responsibilities with the US men's national team. United are set to pay around £7.4m–£7.5m ($10m) to trigger the release clause in his USA contract. Pochettino will stay with the USA for two CONCACAF Nations League games against Haiti, starting on Saturday 14 Nov, and will officially take charge at United on Wednesday 18 Nov. His first United match is against Liverpool at Anfield on Sunday 22 Nov.<\/p><p class=\"src-line\">Sources: Al Jazeera, Reuters, The National, SPORTbible.<\/p>", "alt": "Mauricio Pochettino applauds the crowd as USA head coach (file photo) — Photo: Berlination, CC BY-SA 4.0, via Wikimedia Commons", "cap": "", "kicker": "Football • Premier League", "back": "← Back to Cricgoals", "reports": ""}, "roman": {"title": "Man Utd ne Mauricio Pochettino ko naya head coach confirm kar diya — 18 Nov se charge lenge", "dek": "Manchester United ne Mauricio Pochettino ko dhai saal ke deal par naya head coach officially confirm kar diya — wo USA ke Haiti matches ke baad 18 Nov ko charge lenge, pehla match 22 Nov ko Anfield par Liverpool ke khilaf hai.", "body": "<p>Manchester United ne Mauricio Pochettino ko apna naya men's head coach officially confirm kar diya hai. Club ne Friday, 13 Nov ko appointment ka elaan kiya, Michael Carrick ko sack karne ke ek din baad, jab United Premier League me 18th number par hai. Pochettino ne dhai saal ka contract agree kiya hai, 2029 tak. Club ne kaha hai ke US Soccer se agreement ho gaya hai ke Pochettino aur unka staff US men's national team ki zimmedari ke baad release ho jayenge. United unke USA contract ka release clause trigger karne ke liye takreeban £7.4m–£7.5m ($10m) denge. Pochettino Haiti ke khilaf do CONCACAF Nations League matches ke liye USA ke saath rahenge, pehla Saturday 14 Nov ko, aur Wednesday 18 Nov ko United ka charge officially lenge. Unka pehla United match Sunday 22 Nov ko Anfield par Liverpool ke khilaf hai.<\/p><p class=\"src-line\">Sources: Al Jazeera, Reuters, The National, SPORTbible.<\/p>", "alt": "Mauricio Pochettino USA head coach ke tor par crowd ko applaud karte hue (file photo) — Photo: Berlination, CC BY-SA 4.0, via Wikimedia Commons", "cap": "", "kicker": "Football • Premier League", "back": "← Cricgoals par wapas", "reports": ""}, "urdu": {"title": "مانچسٹر یونائیٹڈ نے موریسیو پوچیٹینو کو نیا ہیڈ کوچ کنفرم کر دیا — 18 نومبر سے چارج لیں گے", "dek": "مانچسٹر یونائیٹڈ نے موریسیو پوچیٹینو کو ڈھائی سالہ معاہدے پر نیا ہیڈ کوچ باضابطہ طور پر کنفرم کر دیا — وہ ہیٹی کے خلاف یو ایس اے کے میچز کے بعد 18 نومبر کو چارج لیں گے، اور پہلا میچ 22 نومبر کو اینفیلڈ میں لیورپول کے خلاف ہے۔", "body": "<p>مانچسٹر یونائیٹڈ نے موریسیو پوچیٹینو کو اپنا نیا مینز ہیڈ کوچ باضابطہ طور پر کنفرم کر دیا ہے۔ کلب نے جمعہ، 13 نومبر کو تقرری کا اعلان کیا، مائیکل کیرک کو برطرف کرنے کے ایک دن بعد، جب یونائیٹڈ پریمیئر لیگ میں 18ویں نمبر پر ہے۔ پوچیٹینو نے ڈھائی سالہ معاہدہ طے کر لیا ہے، 2029 تک۔ کلب نے کہا ہے کہ یو ایس ساکر کے ساتھ معاہدہ ہو گیا ہے کہ پوچیٹینو اور ان کا عملہ یو ایس مینز نیشنل ٹیم کی ذمہ داریوں کے بعد ریلیز ہو جائیں گے۔ یونائیٹڈ ان کے یو ایس اے معاہدے کا ریلیز کلاز ٹرگر کرنے کے لیے تقریباً £7.4m–£7.5m ($10m) ادا کرے گا۔ پوچیٹینو ہیٹی کے خلاف دو کونکاکاف نیشنز لیگ میچز کے لیے یو ایس اے کے ساتھ رہیں گے، پہلا ہفتہ 14 نومبر کو، اور بدھ 18 نومبر کو یونائیٹڈ کا چارج باضابطہ طور پر لیں گے۔ ان کا پہلا یونائیٹڈ میچ اتوار 22 نومبر کو اینفیلڈ میں لیورپول کے خلاف ہے۔<\/p><p class=\"src-line\">ذرائع: Al Jazeera, Reuters, The National, SPORTbible.<\/p>", "alt": "موریسیو پوچیٹینو یو ایس اے ہیڈ کوچ کے طور پر کراؤڈ کو سراہتے ہوئے (فائل تصویر) — تصویر: Berlination، CC BY-SA 4.0، Wikipedia", "cap": "", "kicker": "فٹبال • پریمیئر لیگ", "back": "← کرک گولز پر واپس", "reports": ""}};
 var LANG = 'en';
+function cycleLang(b){ var order=['en','urdu','roman']; var n=order[(order.indexOf(LANG)+1)%3]; setLang(n); b.textContent = n==='urdu' ? 'Roman Urdu' : n==='roman' ? 'English' : 'اردو'; }
 function setLang(l){
   LANG = l;
   var t = l === 'en' ? null : POST_TEXT[l];

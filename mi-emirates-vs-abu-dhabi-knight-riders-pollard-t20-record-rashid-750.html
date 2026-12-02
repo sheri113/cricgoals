@@ -174,15 +174,12 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
 .cg-foot-bottom{border-top:1px solid #52411A}
 .cg-foot-bottom-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:.85rem;color:#B9AE86}
 @media (max-width:640px){.cg-wordmark{font-size:22px}}
+.cg-langbtn{background:none;border:0;color:#D4AF37;font-size:22px;font-weight:600;cursor:pointer;padding:0;line-height:1.4}
 </style>
 </head>
 <body>
 <header class="site cg-head">
-  <div class="wrap cg-topbar"><div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
-      <button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
-      <button type="button" data-lang="urdu" class="lg-ur" aria-pressed="false">اردو</button>
-    </div><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+  <div class="wrap cg-topbar"><button type="button" class="cg-langbtn" onclick="cycleLang(this)" aria-label="Language">اردو</button><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
   <div class="wrap cg-mast">
     <a class="cg-brand" href="https://cricgoals.online/" aria-label="CricGoals — home">
       <svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -220,8 +217,9 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
       <div>
         <h4>Sections</h4>
         <ul>
-          <li><a href="https://cricgoals.online/#sec-cricket">Cricket</a></li>
-          <li><a href="https://cricgoals.online/#sec-football">Football</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Matches</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Series</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Records &amp; Stats</a></li>
         </ul>
       </div>
       <div>
@@ -230,15 +228,17 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
           <li><a href="https://cricgoals.online/about">About Us</a></li>
           <li><a href="https://cricgoals.online/contact">Contact</a></li>
           <li><a href="https://cricgoals.online/privacy">Privacy Policy</a></li>
+          <li><a href="https://cricgoals.online/terms">Terms &amp; Disclaimer</a></li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span><span>Sheryar Khan</span></div></div>
+  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span></div></div>
 </footer>
 <script>
 var POST_TEXT = {"en": {"title": "MI Emirates vs Abu Dhabi Knight Riders: Pollard takes T20 runs record as Rashid reaches 750 wickets", "dek": "Pollard's five-ball blitz sealed a four-wicket win over the Knight Riders and took him past Jos Buttler as T20 cricket's highest run-scorer, on the night Rashid Khan reached 750 wickets.", "body": "<p><strong>ABU DHABI:</strong> Kieron Pollard smashed four sixes in five balls to carry MI Emirates to a four-wicket win over Abu Dhabi Knight Riders in the ILT20 on Monday night, a result that took his side to the top of the table.</p><p>Allah Ghazanfar's three for 15 restricted the Knight Riders to 146 for nine despite Moeen Ali's 47, while Rashid Khan took two for 27 and, by dismissing Gulbadin Naib, became the first bowler to reach 750 wickets in T20 cricket. Ghazanfar was named Player of the Match.</p><p>MI Emirates then stumbled to three for three after Moeen's double-wicket maiden, before Tajinder Singh's 50 off 38 balls led the recovery. When Rashid fell for 24, MI Emirates still needed 33 off 18 balls, but Pollard finished unbeaten on 25 from just five balls to close out the chase of 147 with nine balls to spare.</p><p>The innings also took Pollard to 15,066 runs in 759 T20 matches, past Jos Buttler's 15,062, making him the highest run-scorer in T20 cricket. The win completed a league double over the Knight Riders and stretched MI Emirates' record against them to 10 wins from 11 meetings.</p><p class='src-line'>Sources: Arab News, Khaleej Times, Times of Bengal.</p>", "alt": "MI Emirates captain Kieron Pollard in action against Abu Dhabi Knight Riders.", "cap": "© ILT20", "kicker": "Cricket • ILT20", "back": "← Back to Cricgoals", "reports": ""}, "roman": {"title": "MI Emirates vs Abu Dhabi Knight Riders: Pollard ne T20 runs ka record liya, Rashid 750 wickets tak pohanche", "dek": "Pollard ki paanch balls ki blitz ne Knight Riders ke khilaf chaar wickets ki jeet pakki ki aur unhen Jos Buttler se aage T20 cricket ka sab se zyada runs banane wala batter bana diya — usi raat Rashid Khan 750 wickets tak pohanche.", "body": "<p><strong>ABU DHABI:</strong> Kieron Pollard ne paanch balls par chaar sixes jor kar MI Emirates ko Peer ki raat ILT20 mein Abu Dhabi Knight Riders ke khilaf chaar wickets se jeet dila di, jis ke saath un ki team table ke top par pohanch gayi.</p><p>Allah Ghazanfar ke teen wickets 15 runs ke ewaz ne Moeen Ali ke 47 ke bawajood Knight Riders ko 146 for nine par rok diya, jabke Rashid Khan ne 27 runs de kar do wickets leen aur Gulbadin Naib ko out karke T20 cricket mein 750 wickets lene wale pehle bowler ban gaye. Ghazanfar Player of the Match qarar paye.</p><p>MI Emirates ki chase Moeen ke double-wicket maiden ke baad teen for teen par ladkhada gayi, phir Tajinder Singh ke 38 balls par 50 ne innings sambhali. Jab Rashid 24 par out hue to MI Emirates ko 18 balls par 33 runs chahiye thay, lekin Pollard sirf paanch balls par 25 not out reh kar 147 ka target nau balls pehle mukammal kar gaye.</p><p>Is innings ke saath Pollard ke T20 runs 759 matches mein 15,066 ho gaye — Jos Buttler ke 15,062 se aage — aur woh T20 cricket ke sab se zyada runs banane wale batter ban gaye. Is jeet ke saath MI Emirates ne Knight Riders ke khilaf league double mukammal kiya aur un ke khilaf apna record 11 matches mein 10 jeet tak barha liya.</p><p class='src-line'>Sources: Arab News, Khaleej Times, Times of Bengal.</p>", "alt": "MI Emirates ke captain Kieron Pollard Abu Dhabi Knight Riders ke khilaf batting karte hue.", "cap": "© ILT20", "kicker": "Cricket • ILT20", "back": "← Back to Cricgoals", "reports": ""}, "urdu": {"title": "ایم آئی ایمریٹس بمقابلہ ابوظہبی نائٹ رائیڈرز: پولارڈ نے ٹی ٹوئنٹی رنز کا ریکارڈ لیا، راشد 750 وکٹوں تک پہنچے", "dek": "پولارڈ کی پانچ گیندوں کی بلٹز نے نائٹ رائیڈرز کے خلاف چار وکٹوں کی جیت پکی کی اور انہیں جوس بٹلر سے آگے ٹی ٹوئنٹی کرکٹ کا سب سے زیادہ رنز بنانے والا بیٹر بنا دیا — اسی رات راشد خان 750 وکٹوں تک پہنچے۔", "body": "<p><strong>ابوظہبی:</strong> کیرون پولارڈ نے پانچ گیندوں پر چار چھکے جڑ کر ایم آئی ایمریٹس کو پیر کی رات آئی ایل ٹی ٹوئنٹی میں ابوظہبی نائٹ رائیڈرز کے خلاف چار وکٹوں سے جیت دلا دی، جس کے ساتھ ان کی ٹیم ٹیبل کے ٹاپ پر پہنچ گئی۔</p><p>اللہ غضنفر کی 15 رنز کے عوض تین وکٹوں نے معین علی کے 47 کے باوجود نائٹ رائیڈرز کو 146 فار نائن پر روک دیا، جبکہ راشد خان نے 27 رنز دے کر دو وکٹیں لیں اور گلبدین نائب کو آؤٹ کر کے ٹی ٹوئنٹی کرکٹ میں 750 وکٹیں لینے والے پہلے بولر بن گئے۔ غضنفر پلیئر آف دی میچ قرار پائے۔</p><p>ایم آئی ایمریٹس کا چیز معین کے ڈبل وکٹ میڈن کے بعد تین فار تین پر لڑکھڑا گیا، پھر تاجندر سنگھ کے 38 گیندوں پر 50 نے اننگز سنبھالی۔ جب راشد 24 پر آؤٹ ہوئے تو ایم آئی ایمریٹس کو 18 گیندوں پر 33 رنز چاہیے تھے، لیکن پولارڈ صرف پانچ گیندوں پر 25 ناٹ آؤٹ رہ کر 147 کا ہدف نو گیندیں پہلے مکمل کر گئے۔</p><p>اس اننگز کے ساتھ پولارڈ کے ٹی ٹوئنٹی رنز 759 میچوں میں 15,066 ہو گئے — جوس بٹلر کے 15,062 سے آگے — اور وہ ٹی ٹوئنٹی کرکٹ کے سب سے زیادہ رنز بنانے والے بیٹر بن گئے۔ اس جیت کے ساتھ ایم آئی ایمریٹس نے نائٹ رائیڈرز کے خلاف لیگ ڈبل مکمل کیا اور ان کے خلاف اپنا ریکارڈ 11 میچوں میں 10 جیت تک بڑھا لیا۔</p><p class='src-line'>ذرائع: Arab News، Khaleej Times، Times of Bengal۔</p>", "alt": "ایم آئی ایمریٹس کے کپتان کیرون پولارڈ ابوظہبی نائٹ رائیڈرز کے خلاف بیٹنگ کرتے ہوئے۔", "cap": "© ILT20", "kicker": "کرکٹ • آئی ایل ٹی ٹوئنٹی", "back": "← کرکگولز پر واپس", "reports": ""}};
 var LANG = 'en';
+function cycleLang(b){ var order=['en','urdu','roman']; var n=order[(order.indexOf(LANG)+1)%3]; setLang(n); b.textContent = n==='urdu' ? 'Roman Urdu' : n==='roman' ? 'English' : 'اردو'; }
 function setLang(l){
   LANG = l;
   var t = l === 'en' ? null : POST_TEXT[l];

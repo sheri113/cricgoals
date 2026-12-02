@@ -174,15 +174,12 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
 .cg-foot-bottom{border-top:1px solid #52411A}
 .cg-foot-bottom-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:.85rem;color:#B9AE86}
 @media (max-width:640px){.cg-wordmark{font-size:22px}}
+.cg-langbtn{background:none;border:0;color:#D4AF37;font-size:22px;font-weight:600;cursor:pointer;padding:0;line-height:1.4}
 </style>
 </head>
 <body>
 <header class="site cg-head">
-  <div class="wrap cg-topbar"><div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
-      <button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
-      <button type="button" data-lang="urdu" class="lg-ur" aria-pressed="false">اردو</button>
-    </div><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+  <div class="wrap cg-topbar"><button type="button" class="cg-langbtn" onclick="cycleLang(this)" aria-label="Language">اردو</button><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
   <div class="wrap cg-mast">
     <a class="cg-brand" href="https://cricgoals.online/" aria-label="CricGoals — home">
       <svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -220,8 +217,9 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
       <div>
         <h4>Sections</h4>
         <ul>
-          <li><a href="https://cricgoals.online/#sec-cricket">Cricket</a></li>
-          <li><a href="https://cricgoals.online/#sec-football">Football</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Matches</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Series</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Records &amp; Stats</a></li>
         </ul>
       </div>
       <div>
@@ -230,15 +228,17 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
           <li><a href="https://cricgoals.online/about">About Us</a></li>
           <li><a href="https://cricgoals.online/contact">Contact</a></li>
           <li><a href="https://cricgoals.online/privacy">Privacy Policy</a></li>
+          <li><a href="https://cricgoals.online/terms">Terms &amp; Disclaimer</a></li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span><span>Sheryar Khan</span></div></div>
+  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span></div></div>
 </footer>
 <script>
 var POST_TEXT = {"en": {"title": "New Zealand vs India 2nd Test Day 3: Jurel's 88 in vain as hosts stretch lead", "dek": "Dhruv Jurel's 88 dragged India out of deep trouble on day three, but New Zealand still closed firmly in control of the second Test in Christchurch.", "body": "<p><strong>CHRISTCHURCH:</strong> New Zealand tightened their grip on the second Test against India on day three at Hagley Oval, closing on 133 for three in their second innings — a lead of 243 runs — after bowling the visitors out for 246.</p><p>India had resumed on 116 for six and Dhruv Jurel led the resistance with 88 off 170 balls, his fourth fifty in his last five Test innings. Jurel shared stands of 46 with Akash Deep and 64 with Gurnoor Brar to take India past the follow-on mark, and was the last man out, caught behind off Kyle Jamieson, who finished with four for 69.</p><p>India's day was made harder by the loss of Akash Deep, who was ruled out of the match with concussion after being hit on the helmet while batting. Prasidh Krishna came into the side as his concussion substitute.</p><p>Jasprit Bumrah gave India early hope in New Zealand's second innings, bowling captain Tom Latham for eight to end a long wicket drought and later removing Henry Nicholls. Devon Conway made 51 before falling to Washington Sundar, but Rachin Ravindra's unbeaten 46 carried the hosts to stumps in control. Day four begins on Monday with New Zealand looking to build a target India cannot chase.</p><p class='src-line'>Sources: Channel News Asia, ESPNcricinfo, myKhel.</p>", "alt": "India's Dhruv Jurel raises his glove to acknowledge his half-century on day three of the second Test at Hagley Oval, Christchurch.", "cap": "© Getty via 1News", "kicker": "Cricket • India tour of New Zealand", "back": "← Back to Cricgoals", "reports": ""}, "roman": {"title": "New Zealand vs India dusra Test teesra din: Jurel ke 88 ke bawajood hosts ki lead aur barh gayi", "dek": "Dhruv Jurel ke 88 runs ne teesre din India ko mushkil se nikala, lekin New Zealand phir bhi Christchurch Test par mazboot grip ke saath din khatam kar gaya.", "body": "<p><strong>CHRISTCHURCH:</strong> New Zealand ne Hagley Oval me doosre Test ke teesre din India par apni grip aur mazboot kar li — doosri innings me 133 for three par din khatam kiya, 243 runs ki lead ke saath — India ko 246 par out karne ke baad.</p><p>India ne din ka aaghaz 116 for six se kiya tha aur Dhruv Jurel ne 170 balls par 88 runs ke saath mazahmat ki qayadat ki — pichli paanch Test innings me un ki chauthi fifty. Jurel ne Akash Deep ke saath 46 aur Gurnoor Brar ke saath 64 runs ki partnerships se India ko follow-on se bachaya, aur aakhri out hone wale khiladi rahe — Kyle Jamieson ki ball par caught behind, Jamieson ne chaar wickets 69 runs par leen.</p><p>India ka din Akash Deep ke out hone se aur mushkil ho gaya — batting ke doran helmet par ball lagne se unhe concussion hua aur wo match se bahar ho gaye. Prasidh Krishna un ke concussion substitute ke tor par team me aaye.</p><p>Jasprit Bumrah ne New Zealand ki doosri innings me India ko shuru me umeed di — captain Tom Latham ko aath runs par bowled kar ke apna lamba wicket drought khatam kiya aur baad me Henry Nicholls ko bhi out kiya. Devon Conway ne 51 banaye, phir Washington Sundar ka shikar bane, lekin Rachin Ravindra ke 46 not out ne hosts ko control me stumps tak pohanchaya. Chautha din Monday ko shuru hoga — New Zealand aisa target banana chahega jo India chase na kar sake.</p><p class='src-line'>Sources: Channel News Asia, ESPNcricinfo, myKhel.</p>", "alt": "India ke Dhruv Jurel Christchurch ke Hagley Oval me doosre Test ke teesre din apni fifty par glove utha kar ishara kar rahe hain.", "cap": "© Getty via 1News", "kicker": "Cricket • India tour of New Zealand", "back": "← Back to Cricgoals", "reports": ""}, "urdu": {"title": "نیوزی لینڈ بمقابلہ انڈیا دوسرا ٹیسٹ تیسرا دن: جوریل کے 88 کے باوجود میزبانوں کی برتری اور بڑھ گئی", "dek": "دھرو جوریل کے 88 رنز نے تیسرے دن انڈیا کو مشکل سے نکالا، لیکن نیوزی لینڈ پھر بھی کرائسٹ چرچ ٹیسٹ پر مضبوط گرفت کے ساتھ دن ختم کر گیا۔", "body": "<p><strong>کرائسٹ چرچ:</strong> نیوزی لینڈ نے ہیگلے اوول میں دوسرے ٹیسٹ کے تیسرے دن انڈیا پر اپنی گرفت اور مضبوط کر لی — دوسری اننگز میں 133 فار تھری پر دن ختم کیا، 243 رنز کی برتری کے ساتھ — انڈیا کو 246 پر آؤٹ کرنے کے بعد۔</p><p>انڈیا نے دن کا آغاز 116 فار سکس سے کیا تھا اور دھرو جوریل نے 170 گیندوں پر 88 رنز کے ساتھ مزاحمت کی قیادت کی — پچھلی پانچ ٹیسٹ اننگز میں ان کی چوتھی ففٹی۔ جوریل نے آکاش دیپ کے ساتھ 46 اور گنور برار کے ساتھ 64 رنز کی شراکتوں سے انڈیا کو فالو آن سے بچایا، اور آخری آؤٹ ہونے والے کھلاڑی رہے — کائل جیمیسن کی گیند پر کاٹ بی ہائنڈ، جیمیسن نے چار وکٹیں 69 رنز پر لیں۔</p><p>انڈیا کا دن آکاش دیپ کے آؤٹ ہونے سے اور مشکل ہو گیا — بیٹنگ کے دوران ہیلمٹ پر گیند لگنے سے انہیں کنکشن ہوا اور وہ میچ سے باہر ہو گئے۔ پرسدھ کرشنا ان کے کنکشن متبادل کے طور پر ٹیم میں آئے۔</p><p>جسپریت بمرا نے نیوزی لینڈ کی دوسری اننگز میں انڈیا کو شروع میں امید دی — کپتان ٹام لیتھم کو آٹھ رنز پر بولڈ کر کے اپنا لمبا وکٹ قحط ختم کیا اور بعد میں ہنری نکولس کو بھی آؤٹ کیا۔ ڈیون کونوے نے 51 بنائے، پھر واشنگٹن سندر کا شکار بنے، لیکن راچن رویندرا کے 46 ناٹ آؤٹ نے میزبانوں کو کنٹرول میں اسٹمپس تک پہنچایا۔ چوتھا دن پیر کو شروع ہوگا — نیوزی لینڈ ایسا ہدف بنانا چاہے گا جو انڈیا چیز نہ کر سکے۔</p><p class='src-line'>ذرائع: Channel News Asia، ESPNcricinfo، myKhel۔</p>", "alt": "انڈیا کے دھرو جوریل کرائسٹ چرچ کے ہیگلے اوول میں دوسرے ٹیسٹ کے تیسرے دن اپنی ففٹی پر دستانہ اٹھا کر اشارہ کر رہے ہیں۔", "cap": "© Getty via 1News", "kicker": "کرکٹ • انڈیا کا دورہ نیوزی لینڈ", "back": "← کرکگولز پر واپس", "reports": ""}};
 var LANG = 'en';
+function cycleLang(b){ var order=['en','urdu','roman']; var n=order[(order.indexOf(LANG)+1)%3]; setLang(n); b.textContent = n==='urdu' ? 'Roman Urdu' : n==='roman' ? 'English' : 'اردو'; }
 function setLang(l){
   LANG = l;
   var t = l === 'en' ? null : POST_TEXT[l];

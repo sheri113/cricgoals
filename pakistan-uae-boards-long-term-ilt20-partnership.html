@@ -174,15 +174,12 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
 .cg-foot-bottom{border-top:1px solid #52411A}
 .cg-foot-bottom-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:.85rem;color:#B9AE86}
 @media (max-width:640px){.cg-wordmark{font-size:22px}}
+.cg-langbtn{background:none;border:0;color:#D4AF37;font-size:22px;font-weight:600;cursor:pointer;padding:0;line-height:1.4}
 </style>
 </head>
 <body>
 <header class="site cg-head">
-  <div class="wrap cg-topbar"><div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
-      <button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
-      <button type="button" data-lang="urdu" class="lg-ur" aria-pressed="false">اردو</button>
-    </div><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+  <div class="wrap cg-topbar"><button type="button" class="cg-langbtn" onclick="cycleLang(this)" aria-label="Language">اردو</button><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
   <div class="wrap cg-mast">
     <a class="cg-brand" href="https://cricgoals.online/" aria-label="CricGoals — home">
       <svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -220,8 +217,9 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
       <div>
         <h4>Sections</h4>
         <ul>
-          <li><a href="https://cricgoals.online/#sec-cricket">Cricket</a></li>
-          <li><a href="https://cricgoals.online/#sec-football">Football</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Matches</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Series</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Records &amp; Stats</a></li>
         </ul>
       </div>
       <div>
@@ -230,15 +228,17 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
           <li><a href="https://cricgoals.online/about">About Us</a></li>
           <li><a href="https://cricgoals.online/contact">Contact</a></li>
           <li><a href="https://cricgoals.online/privacy">Privacy Policy</a></li>
+          <li><a href="https://cricgoals.online/terms">Terms &amp; Disclaimer</a></li>
         </ul>
       </div>
     </div>
   </div>
-  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span><span>Sheryar Khan</span></div></div>
+  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span></div></div>
 </footer>
 <script>
 var POST_TEXT = {"en": {"title": "Pakistan and UAE boards agree long-term ILT20 partnership", "dek": "Pakistan teams will get regular access to UAE facilities under a long-term agreement that also ties the PCB closer to the ILT20.", "body": "<p><strong>DUBAI:</strong> Pakistan and the United Arab Emirates have agreed a long-term cricket partnership designed to give Pakistan players regular exposure to the ILT20 and Pakistan teams regular access to facilities in the UAE.</p><p>The agreement, announced by the Emirates Cricket Board and the Pakistan Cricket Board on Tuesday, will allow the PCB to organise training camps and matches in the UAE for its senior, junior and developmental teams, with access to facilities free of cost. The PCB will also recognise the ILT20 as its designated overseas partner league in the GCC for cricket development purposes.</p><p>ECB vice-chairman Khalid Al Zarooni said the partnership would support a regular presence of Pakistan players in the ILT20 and help develop the game across the UAE, while PCB chairman Mohsin Naqvi described the UAE as Pakistan cricket's second home and pointed to the large Pakistani community in the country.</p><p>The announcement did not say how long the free access will run or whether a release fee will continue, but it formalises a relationship the two boards say stretches back nearly five decades.</p><p class='src-line'>Sources: Emirates Cricket Board, ESPNcricinfo, Arab News, Dawn.</p>", "alt": "Pakistan and Emirates cricket board officials pose after signing a long-term partnership in Dubai.", "cap": "© Emirates Cricket Board", "kicker": "Cricket • Pakistan • ILT20", "back": "← Back to Cricgoals", "reports": ""}, "roman": {"title": "Pakistan aur UAE boards ne long-term ILT20 partnership par ittefaq kar liya", "dek": "Pakistan teams ko UAE facilities tak regular access milega — long-term agreement PCB ko ILT20 ke aur qareeb bhi le aata hai.", "body": "<p><strong>DUBAI:</strong> Pakistan aur United Arab Emirates ne long-term cricket partnership par ittefaq kar liya hai, jis ka maqsad Pakistan players ko ILT20 me regular exposure aur Pakistan teams ko UAE facilities tak regular access dena hai.</p><p>Agreement, jo Emirates Cricket Board aur Pakistan Cricket Board ne Mangal ko announce kiya, PCB ko ijazat dega ke woh UAE me apni senior, junior aur developmental teams ke training camps aur matches organise kare, facilities tak access free of cost hoga. PCB ILT20 ko GCC me cricket development ke liye apni designated overseas partner league bhi recognise karega.</p><p>ECB vice-chairman Khalid Al Zarooni ne kaha ke partnership ILT20 me Pakistan players ki regular presence ko support karegi aur UAE bhar me game ki development me madad degi, jabke PCB chairman Mohsin Naqvi ne UAE ko Pakistan cricket ka doosra ghar qarar diya aur mulk me bari Pakistani community ki taraf ishara kiya.</p><p>Announcement me ye nahi bataya gaya ke free access kitni muddat chalega ya release fee jari rahegi ya nahi, lekin ye us taluq ko formal bana deta hai jo dono boards ke mutabiq taqreeban paanch dahaiyon par phaila hua hai.</p><p class='src-line'>Sources: Emirates Cricket Board, ESPNcricinfo, Arab News, Dawn.</p>", "alt": "Pakistan aur Emirates cricket board officials Dubai me long-term partnership sign karne ke baad pose karte hue.", "cap": "© Emirates Cricket Board", "kicker": "Cricket • Pakistan • ILT20", "back": "← Back to Cricgoals", "reports": ""}, "urdu": {"title": "پاکستان اور یو اے ای بورڈز نے طویل مدتی آئی ایل ٹی ٹوئنٹی شراکت پر اتفاق کر لیا", "dek": "پاکستان ٹیموں کو یو اے ای سہولیات تک باقاعدہ رسائی ملے گی — طویل مدتی معاہدہ پی سی بی کو آئی ایل ٹی ٹوئنٹی کے اور قریب بھی لے آتا ہے۔", "body": "<p><strong>دبئی:</strong> پاکستان اور متحدہ عرب امارات نے طویل مدتی کرکٹ شراکت پر اتفاق کر لیا ہے، جس کا مقصد پاکستانی کھلاڑیوں کو آئی ایل ٹی ٹوئنٹی میں باقاعدہ موقع اور پاکستان ٹیموں کو یو اے ای سہولیات تک باقاعدہ رسائی دینا ہے۔</p><p>معاہدہ، جو امارات کرکٹ بورڈ اور پاکستان کرکٹ بورڈ نے منگل کو اعلان کیا، پی سی بی کو اجازت دے گا کہ وہ یو اے ای میں اپنی سینئر، جونیئر اور ڈیولپمنٹل ٹیموں کے تربیتی کیمپ اور میچز منعقد کرے، سہولیات تک رسائی مفت ہوگی۔ پی سی بی آئی ایل ٹی ٹوئنٹی کو جی سی سی میں کرکٹ ترقی کے لیے اپنی نامزد اوورسیز پارٹنر لیگ بھی تسلیم کرے گا۔</p><p>ای سی بی کے نائب چیئرمین خالد الزرونی نے کہا کہ شراکت آئی ایل ٹی ٹوئنٹی میں پاکستانی کھلاڑیوں کی باقاعدہ موجودگی کو سپورٹ کرے گی اور یو اے ای بھر میں کھیل کی ترقی میں مدد دے گی، جبکہ پی سی بی چیئرمین محسن نقوی نے یو اے ای کو پاکستان کرکٹ کا دوسرا گھر قرار دیا اور ملک میں بڑی پاکستانی کمیونٹی کی طرف اشارہ کیا۔</p><p>اعلان میں یہ نہیں بتایا گیا کہ مفت رسائی کتنی مدت چلے گی یا ریلیز فیس جاری رہے گی یا نہیں، لیکن یہ اس تعلق کو باقاعدہ بنا دیتا ہے جو دونوں بورڈز کے مطابق تقریباً پانچ دہائیوں پر پھیلا ہوا ہے۔</p><p class='src-line'>ذرائع: Emirates Cricket Board، ESPNcricinfo، Arab News، Dawn۔</p>", "alt": "پاکستان اور امارات کرکٹ بورڈ کے عہدیدار دبئی میں طویل مدتی شراکت پر دستخط کے بعد تصویر بنواتے ہوئے۔", "cap": "© Emirates Cricket Board", "kicker": "کرکٹ • پاکستان • آئی ایل ٹی ٹوئنٹی", "back": "← کرکگولز پر واپس", "reports": ""}};
 var LANG = 'en';
+function cycleLang(b){ var order=['en','urdu','roman']; var n=order[(order.indexOf(LANG)+1)%3]; setLang(n); b.textContent = n==='urdu' ? 'Roman Urdu' : n==='roman' ? 'English' : 'اردو'; }
 function setLang(l){
   LANG = l;
   var t = l === 'en' ? null : POST_TEXT[l];

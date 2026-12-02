@@ -1265,8 +1265,11 @@ runSearch = function(q){
 };
 
 styleSwitcher();
-requestAnimationFrame(function(){ requestAnimationFrame(renderAll); });
-document.addEventListener('DOMContentLoaded',function(){ renderAll(); });
+var _rendered=false;
+function _firstRender(){ if(_rendered || typeof POSTS==="undefined") return; _rendered=true; renderAll(); }
+function _scheduleRender(){ if(window.requestIdleCallback){ requestIdleCallback(_firstRender,{timeout:900}); } else { setTimeout(_firstRender,200); } }
+_scheduleRender();
+document.addEventListener('DOMContentLoaded',_scheduleRender);
 </script>
 <script>
 /* ===== Trilingual helpers — About / Contact / Privacy pages ke liye ===== */

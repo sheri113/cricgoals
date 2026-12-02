@@ -147,7 +147,7 @@
 .related li{margin:4px 0}
 
 /* CricGoals gold header/footer (Sheri design, 2 Dec 2026) */
-header.site.cg-head{background:#1A1405;color:#F3E3A8;position:static}
+header.site.cg-head{background:#1A1405;color:#F3E3A8;position:relative}
 .cg-topbar{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;background:#120E04;border-bottom:1px solid #52411A;box-shadow:0 0 0 100vmax #120E04;clip-path:inset(0 -100vmax)}
 .cg-head .lang-switch{background:transparent;border:0;padding:0}
 .cg-head .lang-switch button{color:#D4AF37;font-size:.95rem}
@@ -177,11 +177,13 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
 .cg-langbtn{background:none;border:0;color:#D4AF37;font-size:22px;font-weight:600;cursor:pointer;padding:0;line-height:1.4}
 @media (max-width:480px){.cg-mark{width:40px;height:40px}.cg-wordmark{font-size:23px}.cg-tagline{font-size:9.5px}}
 .cg-head .lang-switch{display:flex;align-items:center;gap:6px;background:transparent;border:0;padding:0}.cg-head .lang-switch button{background:transparent;border:1px solid transparent;border-radius:999px;padding:6px 9px;cursor:pointer;font-weight:600;color:#D4AF37;font-size:.9rem}.cg-head .lang-switch button.on{background:#D4AF37;color:#120E04}@media (max-width:480px){.cg-head .lang-switch{gap:3px}.cg-head .lang-switch button{padding:5px 6px;font-size:.8rem}}
+.cg-menu-panel{position:absolute;top:74px;right:20px;z-index:60;background:#120E04;border:1px solid #52411A;border-radius:14px;padding:8px;min-width:190px;box-shadow:0 14px 30px rgba(0,0,0,.45)}.cg-menu-panel a{display:block;padding:11px 14px;color:#F3E3A8;text-decoration:none;font-weight:600;border-radius:9px}.cg-menu-panel a:hover{background:#2A200B}
 </style>
 </head>
 <body>
 <header class="site cg-head">
-  <div class="wrap cg-topbar"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" class="on" aria-pressed="true">English</button><button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button><button type="button" data-lang="urdu" aria-pressed="false">اردو</button></div><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+  <div class="wrap cg-topbar"><div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" class="on" aria-pressed="true">English</button><button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button><button type="button" data-lang="urdu" aria-pressed="false">اردو</button></div><button class="cg-menu" id="menuToggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menuPanel"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
+  <div class="cg-menu-panel" id="menuPanel" hidden><a href="https://cricgoals.online/about">About Us</a><a href="https://cricgoals.online/contact">Contact</a><a href="https://cricgoals.online/privacy">Privacy Policy</a></div>
   <div class="wrap cg-mast">
     <a class="cg-brand" href="https://cricgoals.online/" aria-label="CricGoals — home">
       <svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg>
@@ -289,5 +291,6 @@ document.querySelectorAll('.lang-switch button').forEach(function(b){
   b.addEventListener('click', function(){ setLang(b.getAttribute('data-lang')); });
 });
 </script>
+<script>document.getElementById('menuToggle').addEventListener('click',function(){var p=document.getElementById('menuPanel');var open=p.hidden;p.hidden=!open;this.setAttribute('aria-expanded',open?'true':'false');});</script>
 </body>
 </html>

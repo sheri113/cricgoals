@@ -388,9 +388,10 @@ var _stg=document.getElementById("searchToggle"); if(_stg) _stg.addEventListener
 });
 var _mtg=document.getElementById("menuToggle");
 if(_mtg) _mtg.addEventListener("click", function(){
-  var nav=document.getElementById("sportNav");
-  var closed=nav.classList.toggle("closed");
-  this.setAttribute("aria-expanded", closed ? "false" : "true");
+  var panel=document.getElementById("menuPanel");
+  var open=panel.hidden;
+  panel.hidden=!open;
+  this.setAttribute("aria-expanded", open ? "true" : "false");
 });
 function runSearch(q){
   q = (q||"").trim().toLowerCase();

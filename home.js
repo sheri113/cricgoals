@@ -255,7 +255,7 @@ function renderRail(){
 function renderHeadlines(){
   var html = "";
   POSTS.forEach(function(p){
-    html += '<a class="hl" href="'+PURL(p)+'"><span class="sport">'+esc(SLABEL(sportOf(p.cat)))+'</span><h3>'+esc(PT(p))+'</h3></a>';
+    html += '<div class="hl"><h3><a href="'+PURL(p)+'">'+esc(PT(p))+'</a></h3><p class="hl-meta"><span class="rc">'+esc(SLABEL(sportOf(p.cat)))+'</span> • '+esc(PTIME(p))+'</p><a class="see-more" href="'+PURL(p)+'">'+esc(SEEMORE[LANG])+'<span class="sr-only">: '+esc(PT(p))+'</span></a></div>';
   });
   document.getElementById("hlGrid").innerHTML = html;
 }
@@ -307,7 +307,7 @@ function renderPopular(){
 
 function renderAll(){
   if(typeof POSTS==="undefined") return;
-  renderNav(); renderSubNav(); renderTicker(); renderLead(); renderRail(); renderHeadlines(); renderSections(); renderPopular();
+  renderNav(); renderSubNav(); renderTicker(); renderLead(); renderHeadlines(); renderSections(); renderPopular();
 }
 
 /* reader */

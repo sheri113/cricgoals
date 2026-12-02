@@ -30,6 +30,10 @@ var DEMOSUF = {en:"", roman:"", urdu:""};
 var NAVX = {en:["How We Work","Schedule"], roman:["Tareeqa","Schedule"], urdu:["طریقہ","شیڈول"]};
 
 var UI_EN = {
+"Har wicket. Har goal.":"Every wicket. Every goal.",
+"Cricket aur football ki khabrain, match previews, records aur analysis. Asli reporting, fans ke liye likhi hui.":"Cricket and football news, match previews, records and analysis. Original reporting, written for fans.",
+"Hamare Baare Me":"About Us","Rabta":"Contact",
+"© 2026 CricGoals. Tamam huqooq mehfooz hain.":"© 2026 CricGoals. All rights reserved.",
 "Bilkul Free — Koi Paywall Nahi":"Completely Free — No Paywall",
 "Ye website ka demo hai — neeche ki posts aur scores sirf misal hain. Asal posts aap ke approve karne ke baad, check ki hui khabron par lagengi.":"This is a demo of the website — the posts and scores below are just examples. Real posts will be published after your approval, based on checked news.",
 "✕ Search saaf karen":"✕ Clear search",
@@ -176,6 +180,17 @@ var SPORT_ICONS = {
   football: '<img src="https://cricgoals.online/images/football-icon.webp" alt="" width="26" height="26">'
 };
 
+var NAVCHIPS = {
+  cricket: [{k:"odi",label:"ODI"},{k:"t20",label:"T20"},{k:"test",label:"Test"},{k:"all",label:"Series"}],
+  football: [{k:"fifa",label:"FIFA WC"},{k:"all",label:"Series"},{k:"epl",label:"Premier L"},{k:"ucl",label:"Champions L"}]
+};
+function chipLabel(c){
+  if(LANG==="urdu"){
+    if(c.k==="all") return "سیریز";
+    if(SUB_UR[c.k]) return SUB_UR[c.k];
+  }
+  return c.label;
+}
 function renderNav(){
   var html = "";
   SPORTS.forEach(function(s){
@@ -183,19 +198,13 @@ function renderNav(){
     var f = SPORT_FILTER[s.key] || "all";
     var nameCls = "sport-name main-sport" + (on ? " on" : "");
     html += '<div class="sport-block">'
-      + '<a href="#sec-'+s.key+'" data-sport="'+s.key+'" class="'+nameCls+'"'+(on ? ' aria-current="true"' : "")+'><span class="sport-ico">'+(SPORT_ICONS[s.key] || "")+'</span>'+esc(SLABEL(s))+"</a>";
-    var lastGroup = null;
-    (s.subs || []).forEach(function(k){
-      var sb = subOf(k);
-      if(sb && sb.group && sb.group !== lastGroup){
-        lastGroup = sb.group;
-        var g = groupOf(sb.group);
-        if(g) html += '<span class="fn-grouplabel">'+esc(GLABEL(g))+'</span>';
-      }
-      var chipOn = on && f === k;
-      html += '<button type="button" class="fn-chip'+(chipOn ? " on" : "")+'" data-navsub="'+k+'" aria-pressed="'+(chipOn ? "true" : "false")+'">'+esc(SUBLABEL(k))+'</button>';
+      + '<a href="#sec-'+s.key+'" data-sport="'+s.key+'" class="'+nameCls+'"'+(on ? ' aria-current="true"' : "")+'>'+esc(SLABEL(s))+"</a>"
+      + '<div class="cg-chips">';
+    (NAVCHIPS[s.key] || []).forEach(function(c){
+      var chipOn = on && f === c.k;
+      html += '<button type="button" class="fn-chip'+(chipOn ? " on" : "")+'" data-navsub="'+c.k+'" data-navsport="'+s.key+'" aria-pressed="'+(chipOn ? "true" : "false")+'">'+esc(chipLabel(c))+'</button>';
     });
-    html += '</div>';
+    html += '</div></div>';
   });
   var navEl = document.getElementById("sportNav");
   if(navEl) navEl.innerHTML = html;
@@ -257,7 +266,7 @@ function renderSections(){
     var all = postsOf(s.key);
     if(!all.length) return;
     var f = SPORT_FILTER[s.key] || "all";
-    var list = f === "all" ? all : all.filter(function(p){ return p.sub === f; });
+    var list = f === "all" ? all : all.filter(function(p){ if(f==="fifa") return p.sub==="fifa"||p.sub==="world-cup"||p.sub==="worldcup"; if(f==="t20") return p.sub==="t20"||p.sub==="ilt20"; return p.sub === f; });
     html += '<section class="sport-sec" id="sec-'+s.key+'">'
       + '<div class="sec-title"><h2>'+esc(SLABEL(s))+'</h2><a href="#sec-'+s.key+'">'+SEEALL[LANG]+'</a></div>';
     if(!list.length){ html += '</section>'; return; }
@@ -324,6 +333,8 @@ document.addEventListener("click", function(e){
     var nkey = ns.getAttribute("data-navsub");
     var nsb = subOf(nkey);
     if(nsb) ACTIVE_SPORT = nsb.sport;
+    var nsp = ns.getAttribute("data-navsport");
+    if(nsp) ACTIVE_SPORT = nsp;
     SPORT_FILTER[ACTIVE_SPORT] = nkey;
     renderNav(); renderSections();
     swapInto(document.querySelector("header.site"), LANG);
@@ -369,10 +380,16 @@ document.addEventListener("click", function(e){
 var searchRow = document.getElementById("searchRow");
 var searchInput = document.getElementById("searchInput");
 var resultsSec = document.getElementById("searchResults");
-document.getElementById("searchToggle").addEventListener("click", function(){
+var _stg=document.getElementById("searchToggle"); if(_stg) _stg.addEventListener("click", function(){
   var open = searchRow.classList.toggle("open");
   this.setAttribute("aria-expanded", open ? "true" : "false");
   if(open) searchInput.focus();
+});
+var _mtg=document.getElementById("menuToggle");
+if(_mtg) _mtg.addEventListener("click", function(){
+  var nav=document.getElementById("sportNav");
+  var closed=nav.classList.toggle("closed");
+  this.setAttribute("aria-expanded", closed ? "false" : "true");
 });
 function runSearch(q){
   q = (q||"").trim().toLowerCase();
@@ -409,6 +426,10 @@ var SPORT_UR = {cricket:"کرکٹ",psl:"پی ایس ایل",football:"فٹ با�
 var ALT_UR = {cricket:"کرکٹ اسٹیڈیم میں میچ اور ہجوم",psl:"پی ایس ایل میچ — کرکٹ اسٹیڈیم",football:"بڑا فٹ بال اسٹیڈیم",hockey:"فیلڈ ہاکی میچ",tennis:"ٹینس کھلاڑی سروس کرتے ہوئے",badminton:"بیڈمنٹن کورٹ میں کھلاڑی",kabaddi:"روایتی کھیل اور پہلوان",boxing:"باکسنگ اور ایم ایم اے تربیت",athletics:"ایتھلیٹکس ٹریک پر دوڑ"};
 var TIME_UR = {"3 min parhai":"3 منٹ پڑھائی","4 min parhai":"4 منٹ پڑھائی","5 min parhai":"5 منٹ پڑھائی","6 min parhai":"6 منٹ پڑھائی"};
 var UI_FWD = {
+"Har wicket. Har goal.":"ہر وکٹ۔ ہر گول۔",
+"Cricket aur football ki khabrain, match previews, records aur analysis. Asli reporting, fans ke liye likhi hui.":"کرکٹ اور فٹبال کی خبریں، میچ پری ویوز، ریکارڈز اور تجزیے۔ اصل رپورٹنگ، شائقین کے لیے لکھی گئی۔",
+"Sections":"سیکشنز","Company":"کمپنی","Hamare Baare Me":"ہمارے بارے میں","Rabta":"رابطہ","Privacy Policy":"پرائیویسی پالیسی",
+"© 2026 CricGoals. Tamam huqooq mehfooz hain.":"© 2026 کرک گولز۔ تمام حقوق محفوظ ہیں۔",
 "Cric":"کرک","goals":"گولز","Cricgoals":"کرک گولز","Cricgoals — Demo":"کرک گولز — ڈیمو",
 "Bilkul Free — Koi Paywall Nahi":"بالکل مفت — کوئی پی وال نہیں","Search":"تلاش کریں",
 "Scores • Demo":"اسکور • ڈیمو","DEMO":"ڈیمو","Demo":"ڈیمو","Demo Post":"ڈیمو پوسٹ",

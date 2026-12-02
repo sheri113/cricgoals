@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1319004799249142"
-     crossorigin="anonymous"></script>
+<script>window.addEventListener('load',function(){var s=document.createElement('script');s.async=true;s.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1319004799249142';s.crossOrigin='anonymous';document.head.appendChild(s);});</script>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
@@ -483,7 +482,7 @@
       <h1 id="leadTitle"><a id="leadTitleLink" href="https://cricgoals.online/pakistan-uae-boards-long-term-ilt20-partnership">Pakistan and UAE boards agree long-term ILT20 partnership</a></h1>
       <p class="dek" id="leadDek">Pakistan teams will get regular access to UAE facilities under a long-term agreement that also ties the PCB closer to the ILT20.</p>
       <p class="byline"><b>Cricgoals</b> — News Desk<br><span id="leadTime">2 Dec 2026</span></p>
-      <a class="see-more" id="leadSeeMore" href="https://cricgoals.online/pakistan-uae-boards-long-term-ilt20-partnership">See more</a>
+      <a class="see-more" id="leadSeeMore" href="https://cricgoals.online/pakistan-uae-boards-long-term-ilt20-partnership">See more<span class="sr-only">: Pakistan and UAE boards agree long-term ILT20 partnership</span></a>
     </article>
     <aside class="lead-rail" aria-label="Latest">
       <h2 class="rail-head">Latest</h2>
@@ -991,7 +990,7 @@ function renderLead(){
   var tm = document.getElementById("leadTime");
   if(tm) tm.textContent = PTIME(p);
   var sm = document.getElementById("leadSeeMore");
-  if(sm){ sm.textContent = SEEMORE[LANG]; sm.href = PURL(p); }
+  if(sm){ sm.innerHTML = esc(SEEMORE[LANG]) + '<span class="sr-only">: ' + esc(PT(p)) + '</span>'; sm.href = PURL(p); }
 }
 
 /* lead rail — Latest (POSTS ki tartib: Sheri ki chosen top post pehle) */

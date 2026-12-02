@@ -145,22 +145,49 @@
 .related h2{font-size:1.2rem;margin:0 0 6px}
 .related ul{margin:0;padding-left:20px}
 .related li{margin:4px 0}
+
+/* CricGoals gold header/footer (Sheri design, 2 Dec 2026) */
+header.site.cg-head{background:#1A1405;color:#F3E3A8;position:static}
+.cg-topbar{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;background:#120E04;border-bottom:1px solid #52411A;box-shadow:0 0 0 100vmax #120E04;clip-path:inset(0 -100vmax)}
+.cg-head .lang-switch{background:transparent;border:0;padding:0}
+.cg-head .lang-switch button{color:#D4AF37;font-size:.95rem}
+.cg-head .lang-switch button.on{background:#D4AF37;color:#120E04}
+.cg-menu{width:48px;height:48px;border-radius:12px;background:#120E04;border:1.5px solid #D4AF37;display:flex;align-items:center;justify-content:center}
+.cg-mast{display:flex;align-items:center;gap:16px;padding:24px 0 20px}
+.cg-brand{display:flex;align-items:center;gap:8px;min-width:0;color:#fff}
+.cg-mark{width:46px;height:46px;flex:none;display:block}
+.cg-brandtext{display:flex;flex-direction:column;min-width:0}
+.cg-wordmark{font-family:Inter,Arial,Helvetica,sans-serif;font-weight:800;font-size:28px;line-height:1;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.cg-wordmark span{color:#D4AF37}
+.cg-tagline{font-size:11px;color:#B9AE86;letter-spacing:.04em;margin-top:5px;white-space:nowrap}
+footer.cg-foot{background:#1A1405;color:#F3E3A8;margin-top:40px}
+footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
+.cg-foot-brand{display:flex;align-items:center;gap:10px}
+.cg-foot-tag{margin:14px 0 0;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:#B9AE86}
+.cg-foot-desc{margin:16px 0 0;font-size:1.02rem;line-height:1.6;color:#F3E3A8;max-width:62ch}
+.cg-foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.cg-foot-cols h4{color:#fff;font-size:1.05rem;font-weight:800;margin:0 0 12px}
+.cg-foot-cols ul{list-style:none;margin:0;padding:0}
+.cg-foot-cols li{margin:10px 0;font-size:.98rem}
+.cg-foot-cols a{color:#F3E3A8}
+.cg-foot-cols a:hover{color:#D4AF37}
+.cg-foot-bottom{border-top:1px solid #52411A}
+.cg-foot-bottom-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:.85rem;color:#B9AE86}
+@media (max-width:640px){.cg-wordmark{font-size:22px}}
 </style>
 </head>
 <body>
-<header class="site">
-  <div class="wrap masthead">
-    <a class="brand" href="https://cricgoals.online/" aria-label="Cricgoals — home">
-      <span class="logo-wrap brand-logo-wrap"><img class="brand-logo" src="/posts/cricgoals-round-logo.png" alt="Cricgoals logo" width="46" height="46" /></span>
-      <span class="wordmark">Cric<span>goals</span></span>
+<header class="site cg-head">
+  <div class="wrap cg-topbar"><div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
+      <button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
+      <button type="button" data-lang="urdu" class="lg-ur" aria-pressed="false">اردو</button>
+    </div><a class="cg-menu" href="https://cricgoals.online/" aria-label="Menu"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></a></div>
+  <div class="wrap cg-mast">
+    <a class="cg-brand" href="https://cricgoals.online/" aria-label="CricGoals — home">
+      <svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="cg-brandtext"><span class="cg-wordmark">Cric<span>Goals</span></span><span class="cg-tagline">Every wicket. Every goal.</span></span>
     </a>
-    <div class="mast-right">
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
-        <button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
-        <button type="button" data-lang="urdu" class="lg-ur" aria-pressed="false">اردو</button>
-      </div>
-    </div>
   </div>
 </header>
 <main class="wrap">
@@ -191,26 +218,30 @@
     </div>
   </article>
 </main>
-<footer>
+<footer class="cg-foot">
   <div class="wrap">
-    <p class="foot-mark">Cric<span>goals</span></p>
-    <p class="foot-tag">Cricket and football — every league, every story, in easy language.</p>
-    <div class="foot-cols">
+    <div class="cg-foot-brand"><svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg><span class="cg-wordmark">Cric<span>Goals</span></span></div>
+    <p class="cg-foot-tag">Every wicket. Every goal.</p>
+    <p class="cg-foot-desc">Cricket and football news, match previews, records and analysis. Original reporting, written for fans.</p>
+    <div class="cg-foot-cols">
       <div>
-        <h4>Website</h4>
+        <h4>Sections</h4>
         <ul>
-          <li><a href="https://cricgoals.online/about">About</a></li>
+          <li><a href="https://cricgoals.online/#sec-cricket">Cricket</a></li>
+          <li><a href="https://cricgoals.online/#sec-football">Football</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://cricgoals.online/about">About Us</a></li>
           <li><a href="https://cricgoals.online/contact">Contact</a></li>
           <li><a href="https://cricgoals.online/privacy">Privacy Policy</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>Cricgoals</span>
-      <span>Cricket and football news, checked before publishing — in English, Roman Urdu and Urdu.</span>
-    </div>
-    <p class="foot-credit">Sheryar Khan</p>
   </div>
+  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span><span>Sheryar Khan</span></div></div>
 </footer>
 <script>
 var POST_TEXT = {"en":{"title":"Pakistan beat Sri Lanka by 8 wickets to win Test series 1-0 in Rawalpindi","dek":"Pakistan chased down 90 in 13 overs on the fourth morning in Rawalpindi to beat Sri Lanka by eight wickets and seal the two-match series 1-0 — their first Test series win in two years.","body":"<p><strong>RAWALPINDI:<\/strong> Pakistan beat Sri Lanka by eight wickets on the fourth day of the second Test in Rawalpindi to win the two-match series 1-0 — their first Test series win in two years.<\/p>\n<p>Sri Lanka resumed on 309-9 and added just seven runs before Mohammad Abbas trapped Asitha Fernando lbw in his first over of the day, bowling them out for 316. Milan Rathnayake finished 66 not out, with Kusal Mendis (53) and Sonal Dinusha (54) also making half-centuries in the second innings.<\/p>\n<p>Chasing 90, Pakistan lost debutant openers Tayyab Arif (13) and Mohammad Taha (4) early, but Aamer Jamal — promoted to No. 4 — smashed an unbeaten 34 off 22 balls and Azan Awais made 32 not out, the pair adding 53 for the third wicket. Jamal hit the winning boundary off Prabath Jayasuriya.<\/p>\n<p>Pakistan had taken control on Day 1, bowling Sri Lanka out for 98 before making 325 in reply for a 227-run lead, with Ghazi Ghori top-scoring on 54. Abbas, who finished with 3-55 in the second innings, was named Player of the Match and Player of the Series. It was only Pakistan's third win from 11 matches in this World Test Championship cycle.<\/p>\n<p class='src-line'>Sources: ESPNcricinfo, Reuters, ICC, AP, Cricbuzz.<\/p>","alt":"Mohammad Abbas celebrates after taking the final wicket of Sri Lanka's second innings on Day 4 of the second Test in Rawalpindi (news photo)","cap":"","kicker":"Cricket • Test","back":"← Back to Cricgoals","reports":""},"roman":{"title":"Pakistan beat Sri Lanka by 8 wickets to win Test series 1-0 in Rawalpindi","dek":"Pakistan ne Rawalpindi me chauthe din subah 13 overs me 90 runs ka target poora kar ke Sri Lanka ko 8 wickets se hara diya aur do-match series 1-0 jeet li — do saal me un ki pehli Test series jeet.","body":"<p><strong>RAWALPINDI:<\/strong> Pakistan ne Rawalpindi me doosre Test ke chauthe din Sri Lanka ko 8 wickets se hara kar do-match series 1-0 jeet li — do saal me un ki pehli Test series jeet.<\/p>\n<p>Sri Lanka ne 309-9 se din shuru kiya aur sirf 7 runs aur bana kar 316 par all out ho gayi — Mohammad Abbas ne din ke apne pehle over me Asitha Fernando ko lbw kar diya. Milan Rathnayake 66 not out rahe, jab ke Kusal Mendis (53) aur Sonal Dinusha (54) ne bhi doosri innings me fifties banayi.<\/p>\n<p>90 runs ke target me Pakistan ne debutant openers Tayyab Arif (13) aur Mohammad Taha (4) jaldi kho diye, lekin No. 4 par promote kiye gaye Aamer Jamal ne 22 balls par 34 not out banaye aur Azan Awais 32 not out rahe — dono ne teesri wicket ke liye 53 runs jode. Jamal ne Prabath Jayasuriya par winning boundary lagai.<\/p>\n<p>Pakistan ne Day 1 par hi match apne haath me le liya tha — Sri Lanka ko 98 par all out kar ke jawab me 325 banaye, 227 runs ki lead, Ghazi Ghori 54 ke saath top scorer. Doosri innings me 3-55 lene wale Abbas ko Player of the Match aur Player of the Series chuna gaya. Is World Test Championship cycle ke 11 matches me ye Pakistan ki sirf teesri jeet thi.<\/p>\n<p class='src-line'>Sources: ESPNcricinfo, Reuters, ICC, AP, Cricbuzz.<\/p>","alt":"Mohammad Abbas Rawalpindi me doosre Test ke chauthe din Sri Lanka ki doosri innings ki aakhri wicket lene ke baad celebrate kar rahe hain (news photo)","cap":"","kicker":"Cricket • Test","back":"← Back to Cricgoals","reports":""},"urdu":{"title":"پاکستان نے سری لنکا کو 8 وکٹوں سے ہرا کر ٹیسٹ سیریز 1-0 سے جیت لی — راولپنڈی","dek":"پاکستان نے راولپنڈی میں چوتھے دن صبح 13 اوورز میں 90 رنز کا ہدف پورا کر کے سری لنکا کو 8 وکٹوں سے ہرا دیا اور دو میچوں کی سیریز 1-0 سے جیت لی — دو سال میں ان کی پہلی ٹیسٹ سیریز جیت۔","body":"<p><strong>راولپنڈی:<\/strong> پاکستان نے راولپنڈی میں دوسرے ٹیسٹ کے چوتھے دن سری لنکا کو 8 وکٹوں سے ہرا کر دو میچوں کی سیریز 1-0 سے جیت لی — دو سال میں ان کی پہلی ٹیسٹ سیریز جیت۔<\/p>\n<p>سری لنکا نے 309-9 سے دن شروع کیا اور صرف 7 رنز بنا کر 316 پر آل آؤٹ ہو گئی — محمد عباس نے دن کے اپنے پہلے اوور میں اسیتھا فرنینڈو کو ایل بی ڈبلیو کر دیا۔ ملان رتنایاکے 66 ناٹ آؤٹ رہے، جب کہ کسل مینڈس (53) اور سونل دنوشا (54) نے بھی دوسری اننگز میں ففٹیاں بنائیں۔<\/p>\n<p>90 رنز کے ہدف میں پاکستان نے ڈیبیو کرنے والے اوپنرز طیب عارف (13) اور محمد طحہ (4) جلدی کھو دیے، لیکن نمبر 4 پر پروموٹ کیے گئے عامر جمال نے 22 گیندوں پر 34 ناٹ آؤٹ بنائے اور اعظم اویس 32 ناٹ آؤٹ رہے — دونوں نے تیسری وکٹ کے لیے 53 رنز جوڑے۔ جمال نے پراباتھ جے سوریا پر وننگ باؤنڈری لگائی۔<\/p>\n<p>پاکستان نے پہلے دن ہی میچ اپنے ہاتھ میں لے لیا تھا — سری لنکا کو 98 پر آل آؤٹ کر کے جواب میں 325 بنائے، 227 رنز کی برتری، غازی غوری 54 کے ساتھ ٹاپ اسکورر۔ دوسری اننگز میں 3-55 لینے والے عباس کو پلیئر آف دی میچ اور پلیئر آف دی سیریز چنا گیا۔ اس ورلڈ ٹیسٹ چیمپئن شپ سائیکل کے 11 میچوں میں یہ پاکستان کی صرف تیسری جیت تھی۔<\/p>\n<p class='src-line'>Sources: ESPNcricinfo, Reuters, ICC, AP, Cricbuzz.<\/p>","alt":"محمد عباس راولپنڈی میں دوسرے ٹیسٹ کے چوتھے دن سری لنکا کی دوسری اننگز کی آخری وکٹ لینے کے بعد جشن منا رہے ہیں (نیوز فوٹو)","cap":"","kicker":"کرکٹ • ٹیسٹ","back":"← کرکگولز پر واپس","reports":""}};

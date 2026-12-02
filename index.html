@@ -1133,7 +1133,7 @@ function addPostRecs(){
   if(typeof POSTS==="undefined") return;
   POSTS.forEach(function(p){ if(POST_ALT_EN[p.id]) addRec(POST_ALT_EN[p.id], POST_ALT_RO[p.id], POST_ALT_UR[p.id]); });
   POSTS.forEach(function(p){
-    var e = ENP[p.id], u = URP[p.id];
+    var e = ENP[p.id], u = (typeof URP!=="undefined" ? URP[p.id] : null);
     if(e && u){ addRec(e.t, p.title, u.t); addRec(e.d, p.dek, u.d); }
   });
 }

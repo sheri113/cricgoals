@@ -416,37 +416,75 @@
   .reader-body .src-line{color:var(--muted);font-size:.85rem;border-top:1px solid var(--line);padding-top:10px;margin-top:20px}
   .closebtn{position:sticky;top:12px;float:right;margin:12px;background:var(--black);color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.05rem;cursor:pointer;z-index:2}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- CricGoals gold header/footer (Sheri design code, 2 Dec 2026) ---------- */
+header.site.cg-head{background:#1A1405;color:#F3E3A8;position:static}
+.cg-topbar{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;background:#120E04;border-bottom:1px solid #52411A;box-shadow:0 0 0 100vmax #120E04;clip-path:inset(0 -100vmax)}
+.cg-head .lang-switch{background:transparent;border:0;padding:0}
+.cg-head .lang-switch button{color:#D4AF37;font-size:.95rem}
+.cg-head .lang-switch button.on{background:#D4AF37;color:#120E04}
+.cg-menu{width:48px;height:48px;border-radius:12px;background:#120E04;border:1.5px solid #D4AF37;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.cg-mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0 8px}
+.cg-brand{display:flex;align-items:center;gap:8px;min-width:0;color:#fff}
+.cg-mark{width:46px;height:46px;flex:none;display:block}
+.cg-brandtext{display:flex;flex-direction:column;min-width:0}
+.cg-wordmark{font-family:Inter,Arial,Helvetica,sans-serif;font-weight:800;font-size:28px;line-height:1;color:#fff;letter-spacing:-.01em;white-space:nowrap}
+.cg-wordmark span{color:#D4AF37}
+.cg-tagline{font-size:11px;color:#B9AE86;letter-spacing:.04em;margin-top:5px;white-space:nowrap}
+.cg-search{display:flex;align-items:center;gap:10px;height:48px;padding:0 18px;border-radius:999px;background:#2A200B;border:1px solid #52411A;width:170px;flex:none}
+.cg-search svg{width:20px;height:20px;color:#D4AF37;flex:none}
+.cg-search input{background:transparent;border:0;outline:0;color:#F3E3A8;font-size:16px;width:100%;min-width:0}
+.cg-search input::placeholder{color:#B9AE86}
+@media (min-width:900px){.cg-search{width:260px}}
+.cg-nav{padding-bottom:20px;min-height:222px}
+.cg-nav.closed{display:none}
+.cg-nav .sport-block{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.cg-nav .sport-name{display:flex;align-items:center;gap:10px;color:#D4AF37;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
+.cg-nav .sport-name::before{content:"";width:28px;height:2px;background:#D4AF37;flex:none}
+.cg-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cg-nav .fn-chip{background:#2A200B;color:#F3E3A8;border:1px solid #D4AF37;font-weight:700;font-size:13px;line-height:1.2;white-space:nowrap;padding:0 3px;height:52px;border-radius:14px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .6s cubic-bezier(.2,2.6,.35,1),background .25s,box-shadow .25s;box-shadow:inset 0 4px 8px rgba(255,230,150,.20),inset 0 -6px 12px rgba(0,0,0,.40),0 5px 12px rgba(0,0,0,.40)}
+.cg-nav .fn-chip:hover{background:#3A2C0E}
+.cg-nav .fn-chip:active{transform:scale(.84,.74);transition:transform .09s ease-out,background .1s,box-shadow .1s;background:#4A3812;box-shadow:inset 0 2px 5px rgba(255,230,150,.12),inset 0 -2px 6px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.4)}
+.cg-nav .fn-chip.on{background:#D4AF37;color:#120E04}
+footer.cg-foot{background:#1A1405;color:#F3E3A8;margin-top:40px}
+footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
+.cg-foot-brand{display:flex;align-items:center;gap:10px}
+.cg-foot-tag{margin:14px 0 0;font-size:.82rem;letter-spacing:.22em;text-transform:uppercase;color:#B9AE86}
+.cg-foot-desc{margin:16px 0 0;font-size:1.02rem;line-height:1.6;color:#F3E3A8;max-width:62ch}
+.cg-foot-cols{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:26px}
+.cg-foot-cols h4{color:#fff;font-size:1.05rem;font-weight:800;margin:0 0 12px}
+.cg-foot-cols ul{list-style:none;margin:0;padding:0}
+.cg-foot-cols li{margin:10px 0;font-size:.98rem}
+.cg-foot-cols a,.cg-foot-cols button{color:#F3E3A8;background:none;border:0;padding:0;font:inherit;cursor:pointer;text-align:left}
+.cg-foot-cols a:hover,.cg-foot-cols button:hover{color:#D4AF37}
+.cg-foot-bottom{border-top:1px solid #52411A}
+.cg-foot-bottom-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:.85rem;color:#B9AE86}
+@media (max-width:640px){.cg-nav{min-height:222px}.cg-wordmark{font-size:22px}.cg-search{width:150px;padding:0 14px}}
 </style>
 </head>
 <body>
 
 <!-- ================= HEADER ================= -->
-<header class="site">
-  <div class="wrap masthead">
-    <a class="brand" href="#top" aria-label="Cricgoals — home">
-      <span class="logo-wrap brand-logo-wrap"><img class="brand-logo" src="https://cricgoals.online/posts/cricgoals-round-logo.webp" alt="" width="280" height="280"></span>
-      <span class="wordmark">Cric<span>goals</span></span>
+<header class="site cg-head">
+  <div class="wrap cg-topbar">
+    <div class="lang-switch" role="group" aria-label="Language">
+      <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
+      <button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
+      <button type="button" data-lang="urdu" class="lg-ur" aria-pressed="false">اردو</button>
+    </div>
+    <button class="cg-menu" id="menuToggle" type="button" aria-label="Menu" aria-expanded="true" aria-controls="sportNav"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+  <div class="wrap cg-mast">
+    <a class="cg-brand" href="#top" aria-label="CricGoals — home">
+      <svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg>
+      <span class="cg-brandtext"><span class="cg-wordmark">Cric<span>Goals</span></span><span class="cg-tagline">Every wicket. Every goal.</span></span>
     </a>
-    <div class="mast-right">
-      <span class="free-note">Completely Free — No Paywall</span>
-      <div class="lang-switch" role="group" aria-label="Language">
-        <button type="button" data-lang="en" class="on" aria-pressed="true">English</button>
-        <button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button>
-        <button type="button" data-lang="urdu" class="lg-ur" aria-pressed="false">اردو</button>
-      </div>
-      <button class="iconbtn" id="searchToggle" aria-label="Open search" aria-expanded="false">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
-      </button>
-    </div>
+    <form class="cg-search" id="searchForm" role="search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
+      <input id="searchInput" type="search" placeholder="Search news" aria-label="Search posts">
+    </form>
   </div>
-  <div class="searchrow" id="searchRow">
-    <div class="wrap">
-      <form id="searchForm" role="search">
-        <input id="searchInput" type="search" placeholder="Search posts… for example: PSL, IPL, World Cup" aria-label="Search posts">
-        <button type="submit">Search</button>
-      </form>
-    </div>
-  </div>
+  <nav class="wrap cg-nav" id="sportNav" aria-label="Sports"></nav>
 </header>
 
 <!-- ================= GOL CRICGOALS LOGO (black strip) ================= -->
@@ -599,26 +637,30 @@
 </div>
 
 <!-- ================= FOOTER ================= -->
-<footer>
+<footer class="cg-foot">
   <div class="wrap">
-    <p class="foot-mark">Cric<span>goals</span></p>
-    <p class="foot-tag">Cricket and football — every league, every story, in easy language.</p>
-    <div class="foot-cols">
+    <div class="cg-foot-brand"><svg class="cg-mark" viewBox="0 0 120 120" aria-hidden="true"><rect x="2" y="2" width="116" height="116" rx="28" fill="#120E04" stroke="#D4AF37" stroke-width="3"/><circle cx="60" cy="60" r="38" fill="#D4AF37"/><path d="M40 32 Q54 60 40 88" fill="none" stroke="#120E04" stroke-width="5" stroke-linecap="round"/><polygon points="82,47 94.4,56 89.6,70.5 74.4,70.5 69.6,56" fill="#120E04" stroke="#120E04" stroke-width="2" stroke-linejoin="round"/></svg><span class="cg-wordmark">Cric<span>Goals</span></span></div>
+    <p class="cg-foot-tag">Every wicket. Every goal.</p>
+    <p class="cg-foot-desc">Cricket and football news, match previews, records and analysis. Original reporting, written for fans.</p>
+    <div class="cg-foot-cols">
       <div>
-        <h4>Website</h4>
+        <h4>Sections</h4>
         <ul>
-          <li><a href="https://cricgoals.online/about">About</a></li>
+          <li><button type="button" data-sport="cricket">Cricket</button></li>
+          <li><button type="button" data-sport="football">Football</button></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Company</h4>
+        <ul>
+          <li><a href="https://cricgoals.online/about">About Us</a></li>
           <li><a href="https://cricgoals.online/contact">Contact</a></li>
           <li><a href="https://cricgoals.online/privacy">Privacy Policy</a></li>
         </ul>
       </div>
     </div>
-    <div class="foot-bottom">
-      <span>Cricgoals</span>
-      <span>Cricket and football news, checked before publishing — in English, Roman Urdu and Urdu.</span>
-    </div>
-    <p class="foot-credit">Sheryar Khan</p>
   </div>
+  <div class="cg-foot-bottom"><div class="wrap cg-foot-bottom-in"><span>© 2026 CricGoals. All rights reserved.</span><span>Sheryar Khan</span></div></div>
 </footer>
 
 <!-- ================= READER ================= -->

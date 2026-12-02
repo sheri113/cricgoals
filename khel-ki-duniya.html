@@ -150,8 +150,8 @@
   /* logo ke peeche naram golden halo — strip ka background black hi rehta hai, glow sirf logo ke
      peeche se bahar tak phaila hua hai (SBR image jaisa yellow shadow). Logo se ~22% bahar tak. */
   .logo-wrap::before{content:"";position:absolute;inset:-22%;border-radius:50%;background:radial-gradient(circle,rgba(255,199,0,.17) 0%,rgba(255,192,0,.08) 48%,rgba(255,192,0,0) 72%);z-index:-1;pointer-events:none}
-  .logo-wrap::after{content:"";position:absolute;inset:5%;border-radius:50%;background:conic-gradient(from -40deg,transparent 0deg,rgba(255,212,0,0) 8deg,rgba(255,212,0,.9) 34deg,#ffd400 92deg,#ffeeb3 120deg,#ffffff 136deg,rgba(255,255,255,0) 143deg,transparent 360deg);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));mask:radial-gradient(farthest-side,transparent calc(100% - 4px),#000 calc(100% - 3px));animation:logo-ring-spin 5s linear infinite;pointer-events:none}
-  @keyframes logo-ring-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  
+  to{transform:rotate(360deg)}}
   @media(prefers-reduced-motion:reduce){.logo-wrap::after{animation:none}}
   .sport-block{display:flex;align-items:center;flex-wrap:wrap;gap:3px 4px;padding:2px 0}
   .sport-block + .sport-block{border-top:1px solid #1d211e;margin-top:0}
@@ -420,6 +420,7 @@
 /* ---------- CricGoals gold header/footer (Sheri design code, 2 Dec 2026) ---------- */
 header.site.cg-head{background:#1A1405;color:#F3E3A8;position:static}
 .cg-topbar{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;background:#120E04;border-bottom:1px solid #52411A;box-shadow:0 0 0 100vmax #120E04;clip-path:inset(0 -100vmax)}
+.cg-head .lang-switch{display:flex;align-items:center;gap:6px;background:transparent;border:0;padding:0}.cg-head .lang-switch button{background:transparent;border:1px solid transparent;border-radius:999px;padding:6px 9px;cursor:pointer;font-weight:600;color:#D4AF37;font-size:.9rem}.cg-head .lang-switch button.on{background:#D4AF37;color:#120E04}@media (max-width:480px){.cg-head .lang-switch{gap:3px}.cg-head .lang-switch button{padding:5px 6px;font-size:.8rem}}
 .cg-langbtn{background:none;border:0;color:#D4AF37;font-size:22px;font-weight:600;cursor:pointer;padding:0;line-height:1.4}
 .cg-head .lang-switch button{color:#D4AF37;font-size:.95rem}
 .cg-head .lang-switch button.on{background:#D4AF37;color:#120E04}
@@ -446,7 +447,7 @@ header.site.cg-head{background:#1A1405;color:#F3E3A8;position:static}
 .cg-nav .fn-chip{background:#2A200B;color:#F3E3A8;border:1px solid #D4AF37;font-weight:700;font-size:13px;line-height:1.2;white-space:nowrap;padding:0 3px;height:52px;border-radius:14px;cursor:pointer;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:transform .6s cubic-bezier(.2,2.6,.35,1),background .25s,box-shadow .25s;box-shadow:inset 0 4px 8px rgba(255,230,150,.20),inset 0 -6px 12px rgba(0,0,0,.40),0 5px 12px rgba(0,0,0,.40)}
 .cg-nav .fn-chip:hover{background:#3A2C0E}
 .cg-nav .fn-chip:active{transform:scale(.84,.74);transition:transform .09s ease-out,background .1s,box-shadow .1s;background:#4A3812;box-shadow:inset 0 2px 5px rgba(255,230,150,.12),inset 0 -2px 6px rgba(0,0,0,.45),0 1px 3px rgba(0,0,0,.4)}
-.cg-nav .fn-chip.on{background:#D4AF37;color:#120E04}
+.cg-nav .fn-chip.on{background:#2A200B;color:#F3E3A8}
 footer.cg-foot{background:#1A1405;color:#F3E3A8;margin-top:40px}
 footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
 .cg-foot-brand{display:flex;align-items:center;gap:10px}
@@ -460,7 +461,7 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
 .cg-foot-cols a:hover,.cg-foot-cols button:hover{color:#D4AF37}
 .cg-foot-bottom{border-top:1px solid #52411A}
 .cg-foot-bottom-in{display:flex;gap:14px;flex-wrap:wrap;justify-content:space-between;padding-top:14px;padding-bottom:14px;font-size:.85rem;color:#B9AE86}
-@media (max-width:640px){.cg-nav{min-height:222px}.cg-wordmark{font-size:22px}.cg-search{width:150px;padding:0 14px}}
+@media (max-width:640px){.cg-nav{min-height:222px}.cg-wordmark{font-size:22px}.cg-search{width:152px;padding:0 12px;gap:8px}}
 </style>
 </head>
 <body>
@@ -468,7 +469,7 @@ footer.cg-foot .wrap{padding-top:30px;padding-bottom:26px}
 <!-- ================= HEADER ================= -->
 <header class="site cg-head">
   <div class="wrap cg-topbar">
-    <button type="button" class="cg-langbtn" id="langCycle" aria-label="Language">اردو</button>
+    <div class="lang-switch" role="group" aria-label="Language"><button type="button" data-lang="en" class="on" aria-pressed="true">English</button><button type="button" data-lang="roman" aria-pressed="false">Roman Urdu</button><button type="button" data-lang="urdu" aria-pressed="false">اردو</button></div>
     <button class="cg-menu" id="menuToggle" type="button" aria-label="Menu" aria-expanded="true" aria-controls="sportNav"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#D4AF37" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
   </div>
   <div class="wrap cg-mast">

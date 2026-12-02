@@ -391,6 +391,7 @@ if(_mtg) _mtg.addEventListener("click", function(){
   var panel=document.getElementById("menuPanel");
   var open=panel.hidden;
   panel.hidden=!open;
+  this.classList.toggle("open", open);
   this.setAttribute("aria-expanded", open ? "true" : "false");
 });
 function runSearch(q){

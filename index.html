@@ -424,7 +424,7 @@ header.site.cg-head{background:#1A1405;color:#F3E3A8;position:static}
 .cg-head .lang-switch button{color:#D4AF37;font-size:.95rem}
 .cg-head .lang-switch button.on{background:#D4AF37;color:#120E04}
 .cg-menu{width:48px;height:48px;border-radius:12px;background:#120E04;border:1.5px solid #D4AF37;display:flex;align-items:center;justify-content:center;cursor:pointer}
-.cg-mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 0 8px}
+.cg-mast{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:24px 20px 8px}
 .cg-brand{display:flex;align-items:center;gap:8px;min-width:0;color:#fff}
 .cg-mark{width:46px;height:46px;flex:none;display:block}
 .cg-brandtext{display:flex;flex-direction:column;min-width:0}
@@ -436,9 +436,10 @@ header.site.cg-head{background:#1A1405;color:#F3E3A8;position:static}
 .cg-search input{background:transparent;border:0;outline:0;color:#F3E3A8;font-size:16px;width:100%;min-width:0}
 .cg-search input::placeholder{color:#B9AE86}
 @media (min-width:900px){.cg-search{width:260px}}
+@media (max-width:480px){.cg-mark{width:40px;height:40px}.cg-wordmark{font-size:23px}.cg-tagline{font-size:9.5px}.cg-search{width:142px;padding:0 12px}.cg-search input{font-size:14.5px}.cg-nav .fn-chip{height:56px;font-size:14px}}
 .cg-nav{padding-bottom:20px;min-height:222px}
 .cg-nav.closed{display:none}
-.cg-nav .sport-block{margin-top:20px;display:flex;flex-direction:column;gap:12px}
+.cg-nav .sport-block{margin-top:20px;display:flex;flex-direction:column;gap:12px;align-items:stretch}
 .cg-nav .sport-name{display:flex;align-items:center;gap:10px;color:#D4AF37;font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px}
 .cg-nav .sport-name::before{content:"";width:28px;height:2px;background:#D4AF37;flex:none}
 .cg-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}

@@ -629,37 +629,86 @@ openPost = function(id){
   }
 };
 
-/* search: searches all three languages, results in the current language */
+/* search: poori website search hoti hai — har post ka title, dek aur body (teenon zubaanon me),
+   plus About/Contact/Privacy/Terms pages. Har lafz alag match hota hai, poora jumla zaroori nahi. */
 var _runSearchOrig = runSearch;
-runSearch = function(q){
+var _bodyTextCache = {};
+function _stripTags(html){
+  return (html || "").replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").toLowerCase();
+}
+function _postBodyText(id){
+  if(_bodyTextCache[id]) return _bodyTextCache[id];
+  var t = "";
+  if(typeof PB !== "undefined" && PB[id]) t += " " + _stripTags(PB[id]);
+  if(typeof ENB !== "undefined" && ENB[id]) t += " " + _stripTags(ENB[id]);
+  if(typeof URB !== "undefined" && URB[id]) t += " " + _stripTags(URB[id]);
+  _bodyTextCache[id] = t;
+  return t;
+}
+var SEARCH_PAGES = [
+  {title:"Home", url:"https://cricgoals.online/", keys:"home homepage cricgoals cricket football news"},
+  {title:"About Us", url:"https://cricgoals.online/about", keys:"about us about cricgoals sheryar khan who we are"},
+  {title:"Contact", url:"https://cricgoals.online/contact", keys:"contact email message form rabta"},
+  {title:"Privacy Policy", url:"https://cricgoals.online/privacy", keys:"privacy policy cookies adsense google data"},
+  {title:"Terms & Disclaimer", url:"https://cricgoals.online/terms", keys:"terms disclaimer conditions"}
+];
+runSearch = function(q, noScroll){
   q = (q || "").trim().toLowerCase();
   var resultsSec = document.getElementById("searchResults");
   if(!q){ resultsSec.classList.remove("open"); return; }
-  var found = POSTS.filter(function(p){
-    var e = ENP[p.id] || {t:"", d:""};
-    var u = URP[p.id] || {t:"", d:""};
-    var hay = (p.title + " " + p.dek + " " + sportOf(p.cat).label + " " + (p.sub ? subLabel(p.sub) + " " + (SUB_UR[p.sub] || "") : "") + " " + e.t + " " + e.d + " " + u.t + " " + u.d + " " + (SPORT_UR[p.cat] || "")).toLowerCase();
-    return hay.indexOf(q) > -1;
+  ensureBodies(function(){
+    var tokens = q.split(/\s+/).filter(Boolean);
+    function matches(hay){
+      for(var i=0;i<tokens.length;i++){ if(hay.indexOf(tokens[i]) === -1) return false; }
+      return true;
+    }
+    var scored = [];
+    POSTS.forEach(function(p){
+      var e = ENP[p.id] || {t:"", d:""};
+      var u = (typeof URP !== "undefined" && URP[p.id]) || {t:"", d:""};
+      var titleHay = (p.title + " " + e.t + " " + u.t).toLowerCase();
+      var dekHay = (p.dek + " " + e.d + " " + u.d).toLowerCase();
+      var metaHay = (sportOf(p.cat).label + " " + (p.sub ? subLabel(p.sub) + " " + (SUB_UR[p.sub] || "") : "") + " " + (SPORT_UR[p.cat] || "") + " " + p.time + " " + PURL(p).replace(/[-/]/g, " ")).toLowerCase();
+      var bodyHay = _postBodyText(p.id);
+      var score = -1;
+      if(matches(titleHay)) score = 0;
+      else if(matches(titleHay + " " + dekHay + " " + metaHay)) score = 1;
+      else if(matches(titleHay + " " + dekHay + " " + metaHay + bodyHay)) score = 2;
+      if(score > -1) scored.push({p:p, score:score});
+    });
+    scored.sort(function(a,b){ return a.score - b.score; });
+    var html = "";
+    scored.forEach(function(r){
+      var p = r.p;
+      html += '<a class="hl" href="' + PURL(p) + '"><span class="sport">' + esc(CATLABEL(p)) + '</span><h3>' + esc(PT(p)) + '</h3></a>';
+    });
+    var pageHits = SEARCH_PAGES.filter(function(pg){ return matches((pg.title + " " + pg.keys).toLowerCase()); });
+    pageHits.forEach(function(pg){
+      html += '<a class="hl" href="' + pg.url + '"><span class="sport">Page</span><h3>' + esc(pg.title) + '</h3></a>';
+    });
+    var none = LANG === "en"
+      ? '<p style="color:var(--muted)">No post found for this search. Try another word — for example "Cricket", "Pakistan" or "Carrick".</p>'
+      : LANG === "urdu"
+      ? '<p style="color:var(--muted)">اس تلاش میں کوئی پوسٹ نہیں ملی۔ کوئی اور لفظ آزمائیں — مثال کے طور پر “کرکٹ”، “پاکستان” یا “کیرک”۔</p>'
+      : '<p style="color:var(--muted)">Is search me koi post nahi mili. Koi aur lafz try karen — masalan "Cricket", "Pakistan" ya "Carrick".</p>';
+    document.getElementById("searchList").innerHTML = html || none;
+    var n = scored.length + pageHits.length;
+    document.getElementById("searchCount").textContent = LANG === "en"
+      ? n + (n === 1 ? " result found" : " results found") + ""
+      : LANG === "urdu"
+      ? n + (n === 1 ? " نتیجہ ملا" : " نتائج ملے") + ""
+      : n + (n === 1 ? " result mila" : " results milein") + "";
+    resultsSec.classList.add("open");
+    if(!noScroll) resultsSec.scrollIntoView({behavior:"smooth", block:"start"});
   });
-  var html = "";
-  found.forEach(function(p){
-    html += '<a class="hl" href="' + PURL(p) + '"><span class="sport">' + esc(CATLABEL(p)) + '</span><h3>' + esc(PT(p)) + '</h3></a>';
-  });
-  var none = LANG === "en"
-    ? '<p style="color:var(--muted)">No post found for this search. Try another word — for example "Cricket", "Pakistan" or "Carrick".</p>'
-    : LANG === "urdu"
-    ? '<p style="color:var(--muted)">اس تلاش میں کوئی پوسٹ نہیں ملی۔ کوئی اور لفظ آزمائیں — مثال کے طور پر “کرکٹ”، “پاکستان” یا “کیرک”۔</p>'
-    : '<p style="color:var(--muted)">Is search me koi post nahi mili. Koi aur lafz try karen — masalan "Cricket", "Pakistan" ya "Carrick".</p>';
-  document.getElementById("searchList").innerHTML = html || none;
-  var n = found.length;
-  document.getElementById("searchCount").textContent = LANG === "en"
-    ? n + (n === 1 ? " post found" : " posts found") + ""
-    : LANG === "urdu"
-    ? n + (n === 1 ? " پوسٹ ملی" : " پوسٹس ملیں") + ""
-    : n + (n === 1 ? " post mili" : " posts milein") + "";
-  resultsSec.classList.add("open");
-  resultsSec.scrollIntoView({behavior:"smooth", block:"start"});
 };
+var _searchDebounce = null;
+searchInput.addEventListener("input", function(){
+  var v = this.value;
+  if(_searchDebounce) clearTimeout(_searchDebounce);
+  if(!v.trim()) return;
+  _searchDebounce = setTimeout(function(){ runSearch(v, true); }, 350);
+});
 
 styleSwitcher();
 var _rendered=false;

@@ -227,7 +227,7 @@ function renderLead(){
   for(var i=0;i<POSTS.length;i++){ if(POSTS[i].cat==="cricket"){ p = POSTS[i]; break; } }
   if(!p) return;
   var img = document.getElementById("leadImg");
-  if(img){ var u = PIMG(p); if(img.getAttribute('src') !== u){ img.src = u; img.srcset = u.replace(/\.jpg$/, '-768.jpg') + ' 768w, ' + u + ' 1000w'; } img.alt = PALT(p); }
+  if(img){ var u = PIMG(p); var ss = u.replace(/\.jpg$/, '-768.jpg') + ' 768w, ' + u + ' 1000w'; if(img.getAttribute('src') !== u) img.src = u; if(img.getAttribute('srcset') !== ss) img.srcset = ss; img.alt = PALT(p); }
   var cap = document.getElementById("leadCaption");
   if(cap) cap.textContent = PALT(p);
   var t = document.getElementById("leadTitleLink");

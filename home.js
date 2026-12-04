@@ -311,7 +311,7 @@ function renderAll(){
 }
 
 /* reader */
-function ensureBodies(cb){ if(typeof PB!=="undefined"){ cb(); return; } var s=document.createElement("script"); s.src="https://cricgoals.online/posts-bodies.js?v=20261204c"; s.onload=cb; document.head.appendChild(s); }
+function ensureBodies(cb){ if(typeof PB!=="undefined"){ cb(); return; } var s=document.createElement("script"); s.src="https://cricgoals.online/posts-bodies.js?v=20261204d"; s.onload=cb; document.head.appendChild(s); }
 var dialog = document.getElementById("reader");
 function openPost(id){
   var p = byId(id); if(!p) return;

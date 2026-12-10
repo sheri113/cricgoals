@@ -3,91 +3,22 @@
 var LANG = "en";
 var EN_NOTE = "";
 var TIME_EN = {"3 min parhai":"3 min read","4 min parhai":"4 min read","5 min parhai":"5 min read","6 min parhai":"6 min read"};
-var ALT_EN = {cricket:"Cricket match and crowd in a stadium",psl:"PSL match — cricket stadium",football:"Large football stadium",hockey:"Field hockey match",tennis:"Tennis player serving",badminton:"Player on a badminton court",kabaddi:"Traditional sport and wrestlers",boxing:"Boxing and MMA training",athletics:"Race on an athletics track"};
-var TICKER_EN = [
-  "<b>CRICKET</b> • Pakistan 434-9 declared, Sri Lanka 114-3 — Day 2 stumps, Rawalpindi",
-  "<b>FOOTBALL</b> • <span class='live'>REPORTS</span> Carrick's future decided today? Monaco meeting, Pochettino favourite — keeping him also an option",
-  "<b>U19 ASIA CUP</b> • Pakistan U19 beat Nepal U19 by 101 runs",
-  "<b>TEST CRICKET</b> • Day 3 resumes tomorrow, 9:30 AM PKT — Rawalpindi",
-  "<b>PREMIER LEAGUE</b> • United 18th after one win in 10 games (reports)",
-  "<b>CRICKET</b> • 2nd Test 17-21 Nov, Rawalpindi — World Test Championship 2025-27"
-];
-var TICKER_UR = [
-  "<b>کرکٹ</b> • پاکستان 434-9 ڈیکلیئر، سری لنکا 114-3 — دوسرا دن، راولپنڈی",
-  "<b>فٹ بال</b> • <span class='live'>رپورٹس</span> کیریک کا فیصلہ آج؟ موناکو میٹنگ، پوچیٹینو فیورٹ — انہیں رکھنا بھی آپشن ہے",
-  "<b>انڈر 19 ایشیا کپ</b> • پاکستان انڈر 19 نے نیپال انڈر 19 کو 101 رنز سے ہرا دیا",
-  "<b>ٹیسٹ کرکٹ</b> • تیسرا دن کل صبح 9:30 PKT — راولپنڈی",
-  "<b>پریمیئر لیگ</b> • یونائیٹڈ 18ویں نمبر پر — 10 میچز میں صرف 1 جیت (رپورٹس)",
-  "<b>کرکٹ</b> • دوسرا ٹیسٹ 17-21 نومبر، راولپنڈی — ورلڈ ٹیسٹ چیمپئن شپ 2025-27"
-];
-var PH = {en:"Search posts… for example: PSL, IPL, World Cup", roman:"Post dhunden… masalan: PSL, IPL, World Cup", urdu:"پوسٹ تلاش کریں… مثال: پی ایس ایل، آئی پی ایل، ورلڈ کپ"};
-var TITLES = {en:"Cricgoals — Cricket and Football News", roman:"Cricgoals — Har Khel, Har Khabar", urdu:"کرک گولز — ہر کھیل، ہر خبر"};
+var ALT_EN = {cricket:"Cricket match and crowd in a stadium",football:"Large football stadium"};
+var PH = {en:"Search posts… for example: ILT20, Test series, Premier League", roman:"Post dhunden… masalan: ILT20, Test series, Premier League", urdu:"پوسٹ تلاش کریں… مثال: آئی ایل ٹی 20، ٹیسٹ سیریز، پریمیئر لیگ"};
+var TITLES = {en:"Cricgoals — Cricket and Football News", roman:"Cricgoals — Cricket aur Football Khabrain", urdu:"کرک گولز — کرکٹ اور فٹ بال خبریں"};
 var ARIA_SEARCH = {en:"Open search", roman:"Search kholen", urdu:"تلاش کھولیں"};
 var ARIA_CLOSE = {en:"Close", roman:"Band karen", urdu:"بند کریں"};
 var SEEALL = {en:"See all →", roman:"See all →", urdu:"تمام دیکھیں ←"};
 var SEEMORE = {en:"See more", roman:"See more", urdu:"مزید دیکھیں"};
-var DEMOSUF = {en:"", roman:"", urdu:""};
-var NAVX = {en:["How We Work","Schedule"], roman:["Tareeqa","Schedule"], urdu:["طریقہ","شیڈول"]};
 
 var UI_EN = {
 "Records aur Stats":"Records & Stats","Terms aur Disclaimer":"Terms & Disclaimer",
+"Editor ki Pasand":"Editor's Picks",
 "Har wicket. Har goal.":"Every wicket. Every goal.",
 "Cricket aur football ki khabrain, match previews, records aur analysis. Asli reporting, fans ke liye likhi hui.":"Cricket and football news, match previews, records and analysis. Original reporting, written for fans.",
 "Hamare Baare Me":"About Us","Rabta":"Contact",
 "© 2026 CricGoals. Tamam huqooq mehfooz hain.":"© 2026 CricGoals. All rights reserved.",
-"Bilkul Free — Koi Paywall Nahi":"Completely Free — No Paywall",
-"Ye website ka demo hai — neeche ki posts aur scores sirf misal hain. Asal posts aap ke approve karne ke baad, check ki hui khabron par lagengi.":"This is a demo of the website — the posts and scores below are just examples. Real posts will be published after your approval, based on checked news.",
-"✕ Search saaf karen":"✕ Clear search",
-"Cricket — Pakistan ke fans ke liye sab se bari khabar hamesha pehle. (Demo tasveer)":"Cricket — for Pakistan's fans, the biggest news always comes first. (Demo photo)",
-"Cricket • Bari Khabar":"Cricket • Top Story",
-"Cricket aur football ke sab se bare stars — ek hi banner me. (Sheri ki bheji hui tasveer)":"The biggest stars of cricket and football — all in one banner. (Photo sent by Sheri)",
-"Series ka poora schedule, team ka elan, aur wo 3 matches jo season ka rukh tay karenge — sab kuch ek hi jagah, asaan Roman Urdu me. Ye demo lead story hai; asal post official schedule check kar ke lagegi.":"The full series schedule, the squad announcement, and the 3 matches that will decide the season — all in one place, in easy English. This is a demo lead story; the real post will be published after checking the official schedule.",
-"Taza Tareen":"Latest",
-"Tareeqa":"How We Work",
-" Aaj ka match 8:00 PM — demo fixture":" Today's match 8:00 PM — demo fixture",
-" World Cup 2026 tayyariyan jari — demo headline":" World Cup 2026 preparations under way — demo headline",
-" Nations Cup: Pakistan ka agla match kal — demo fixture":" Nations Cup: Pakistan's next match tomorrow — demo fixture",
-" Wimbledon draw ka elan jald — demo headline":" Wimbledon draw to be announced soon — demo headline",
-" Arshad Nadeem ki tayyari jari — demo headline":" Arshad Nadeem's preparations under way — demo headline",
-"Kaam ka flow — step by step":"How the work flows — step by step",
-"Topic aap choose karenge":"You choose the topic","Roz / haftay me main taza matches aur topics ki list dunga — aap pasand karenge.":"Every day / week I will give you a list of fresh matches and topics — you pick the ones you like.",
-"Main post likhunga":"I write the post","Title, photo aur poori post Roman Urdu me tayyar kar ke aap ko dikhaoonga.":"Title, photo and the full post, prepared in easy language and shown to you.",
-"Aap approve karenge":"You approve it","“Theek hai” ya “ye badlo” — aap ke kehne ke baghair koi post live nahi hogi.":"\"All good\" or \"change this\" — no post goes live without your say-so.",
-"Post website par lagegi":"The post goes on the website","Approved post sahi sport section me lagegi — cricket wali cricket me, football wali football me.":"The approved post goes into the right sport section — cricket posts in cricket, football posts in football.",
-"Report milegi":"You get a report","Haftay baad main bataoonga konsi post sab se zyada parhi gayi, taake agli posts aur behtar hon.":"After a week I will tell you which post was read the most, so the next posts get even better.",
-"Kis ka kya kaam":"Who does what",
-"Sheri (aap):":"Sheri (you):","Topic choose karna, post approve karna, aur final faisla — Public karna hai ya nahi.":"Choosing the topic, approving the post, and the final decision — whether to make it public or not.",
-"Main (Muse):":"Me (Muse):","Research, post likhna, photo lagana, website update karna, schedule sambhalna.":"Research, writing the post, adding the photo, updating the website, managing the schedule.",
-"Waada:":"The promise:","Koi ghalat score ya jhooti khabar nahi — score aur facts check kar ke likhunga.":"No wrong score or fake news — scores and facts are checked before writing.",
-"Zaban:":"Language:","Saari posts asaan Roman Urdu me, taake Pakistan ka har parhne wala samajh sake.":"Posts in easy English, Roman Urdu and Urdu — read whichever you like.",
-"Har post ka format:":"Every post's format:","Saaf title, bari photo, pehle paragraph me sab se bari khabar, key points box, aur aakhir me parhne walon se ek sawal.":"A clear title, a big photo, the biggest news in the first paragraph, a key points box, and a question for readers at the end.",
-"Shuruaat ka mashwara:":"Starting advice:"," Shuru me haftay me 2–3 posts (har martaba alag sport), phir aadat ban jaye to roz 1 post. Jis sport ki posts zyada parhi jayen, us ki posts barha denge.":" Start with 2–3 posts a week (a different sport each time), then once it becomes a habit, 1 post a day. Whichever sport's posts get read the most, we will increase those.",
-"Posting Schedule — Misal":"Posting Schedule — Example",
-"Shuru me isi hafta-plan se 2–3 din chun kar post lagegi; jab roz 1 post shuru hogi to poora hafta yahi chalega. Bare tournament (PSL, World Cup) ke dino me schedule usi ke hisab se badal jayega.":"In the beginning, pick 2–3 days from this weekly plan for posts; when daily posting starts, the whole week will run like this. On big tournament days (PSL, World Cup), the schedule will change to match.",
-"Pir (Mon)":"Monday","Mangal (Tue)":"Tuesday","Budh (Wed)":"Wednesday","Jumerat (Thu)":"Thursday","Juma (Fri)":"Friday","Hafta (Sat)":"Saturday","Itwar (Sun)":"Sunday",
-"Cricket — weekend matches ka khulasa":"Cricket — roundup of the weekend matches","Hockey ya Tennis — bari khabar":"Hockey or Tennis — the big story","Athletics / Khiladi Kahani":"Athletics / Player Story","Sab sports — haftay ki top 5 khabrain":"All sports — the week's top 5 stories",
-"Ek zaroori baat: upar wali demo posts ke score aur waqiat misal ke liye hain. Asal website par sirf wohi khabar lagegi jo check ki hui ho — aur har post pehle aap ko dikha kar approve karwayi jayegi, bilkul aap ke purane usool ke mutabiq.":"One important thing: the scores and events in the demo posts above are only examples. On the real website, only checked news will be published — and every post will be shown to you and approved by you first, exactly according to your old rule.",
-"Har khel, har khabar — asaan Roman Urdu me. Cricket pehle, lekin duniya bhar ke saare sports ek hi jagah.":"Every sport, every story — in easy language. Cricket first, but all the world's sports in one place.",
-"Bare Tournaments":"Big Tournaments","Is Demo Ke Baare Me":"About This Demo",
-"Sab Se Upar ↑":"Back to Top ↑",
-"Saari posts demo (misal) hain":"All posts are demos (examples)","Asal posts approval ke baad lagengi":"Real posts go up after approval","Zaban: Roman Urdu":"Languages: English, Roman Urdu, Urdu","Bilkul free — koi paywall nahi":"Completely free — no paywall",
-"Agla step: pehli asal post kis sport par ho? Aap batayen, main tayyar kar ke approval ke liye bhej dunga.":"Next step: which sport should the first real post be on? You tell me, and I will prepare it and send it for your approval.",
-"Is search me koi post nahi mili. Koi aur lafz try karen — masalan \"Cricket\", \"Pakistan\" ya \"Carrick\".":"No post found for this search. Try another word — for example \"Cricket\", \"Pakistan\" or \"Carrick\".",
-" Aaj ka match 7:30 PM — demo fixture":" Today's match 7:30 PM — demo fixture",
-" Haftay ke bare matches ka preview tayyar — demo headline":" Preview of the week's big matches is ready — demo headline",
-" Knockout stage shuru — demo headline":" Knockout stage is under way — demo headline",
-"Cricket — PSL / IPL khaas":"Cricket — PSL / IPL special",
-"Football — Champions League / La Liga kahani":"Football — Champions League / La Liga story",
-"Cricket — Test / ODI khaas":"Cricket — Test / ODI special",
-"Cricket aur Football — haftay ki top 5 khabrain":"Cricket and Football — the week's top 5 stories",
-"Cricket aur football — har league, har khabar, asaan zaban me.":"Cricket and football — every league, every story, in easy language.",
-"Bari Khabrain":"Top Stories",
-"Saud Shakeel, jis ke 93 ne Pakistan ki innings ko Rawalpindi me thaame rakha. (File tasveer: Wikimedia Commons)":"Saud Shakeel, whose 93 held Pakistan's innings together in Rawalpindi. (File photo: Wikimedia Commons)",
-"Cricgoals Ke Baare Me":"About Cricgoals",
-"Sirf check ki hui khabar — reports ko reports likha jata hai":"Checked news only — reports labelled as reports",
-"Har post publish hone se pehle approve hoti hai":"Every post approved before publishing",
-"Cricket aur football ki khabrain, publish se pehle check kar ke — English, Roman Urdu aur Urdu me.":"Cricket and football news, checked before publishing — in English, Roman Urdu and Urdu.",
-"Ek zaroori baat: Cricgoals par har score aur kahani publish hone se pehle check hoti hai — aur jo cheez sirf report ho, use wazeh tor par report likha jata hai jab tak confirm na ho.":"One important thing: every score and story on Cricgoals is checked before it is published — and anything that is only a report is clearly labelled as a report until it is confirmed."
+"✕ Search saaf karen":"✕ Clear search"
 };
 
 ;
@@ -137,19 +68,6 @@ function PD(p){ var e = LANG==="en" ? (typeof ENP!=="undefined"?ENP[p.id]:null) 
 function PTIME(p){ return LANG==="en" ? (TIME_EN[p.time] || p.time) : LANG==="urdu" ? (TIME_UR[p.time] || p.time) : p.time; }
 function SLABEL(s){ return LANG==="urdu" ? (SPORT_UR[s.key] || s.label) : s.label; }
 function SALT(s){ return LANG==="en" ? (ALT_EN[s.key] || s.alt) : LANG==="urdu" ? (ALT_UR[s.key] || s.alt) : s.alt; }
-
-var DEMO_NOTE = "";
-
-
-
-var TICKER = [
-  "<b>CRICKET</b> • Pakistan 434-9 declare, Sri Lanka 114-3 — Day 2 stumps, Rawalpindi",
-  "<b>FOOTBALL</b> • <span class='live'>REPORTS</span> Carrick ka faisla aaj? Monaco meeting, Pochettino favourite — unhe rakhna bhi option hai",
-  "<b>U19 ASIA CUP</b> • Pakistan U19 ne Nepal U19 ko 101 runs se hara diya",
-  "<b>TEST CRICKET</b> • Day 3 kal subah 9:30 PKT — Rawalpindi",
-  "<b>PREMIER LEAGUE</b> • United 18th number par — 10 matches me sirf 1 jeet (reports)",
-  "<b>CRICKET</b> • Doosra Test 17-21 Nov, Rawalpindi — World Test Championship 2025-27"
-];
 
 function byId(id){ for(var i=0;i<POSTS.length;i++) if(POSTS[i].id===id) return POSTS[i]; return null; }
 
@@ -214,17 +132,13 @@ function renderNav(){
 /* sub-filters ab nav ke andar hi render hote hain */
 function renderSubNav(){ renderNav(); }
 
-/* ticker (duplicated for seamless loop) */
-function renderTicker(){
-  var set = LANG==="en" ? TICKER_EN : LANG==="urdu" ? TICKER_UR : TICKER;
-  var half = set.map(function(t){ return "<span>"+t+"</span><i>•</i>"; }).join("");
-  document.getElementById("tickerTrack").innerHTML = half + half;
+/* lead / hero — hamesha POSTS me pehli CRICKET post (hero cricket-only rule: football post kabhi hero nahi banti, wo Headlines me aati hai) */
+function heroPost(){
+  for(var i=0;i<POSTS.length;i++){ if(POSTS[i].cat==="cricket") return POSTS[i]; }
+  return null;
 }
-
-/* lead / hero — hamesha POSTS me pehli CRICKET post (hero cricket-only rule: football post kabhi hero nahi banti, wo sirf Latest list me aati hai) */
 function renderLead(){
-  var p = null;
-  for(var i=0;i<POSTS.length;i++){ if(POSTS[i].cat==="cricket"){ p = POSTS[i]; break; } }
+  var p = heroPost();
   if(!p) return;
   var img = document.getElementById("leadImg");
   if(img){ var u = PIMG(p); var ss = u.replace(/\.jpg$/, '-768.jpg') + ' 768w, ' + u + ' 1000w'; if(img.getAttribute('src') !== u) img.src = u; if(img.getAttribute('srcset') !== ss) img.srcset = ss; img.alt = PALT(p); }
@@ -242,35 +156,40 @@ function renderLead(){
   if(sm){ sm.innerHTML = esc(SEEMORE[LANG]) + '<span class="sr-only">: ' + esc(PT(p)) + '</span>'; sm.href = PURL(p); }
 }
 
-/* lead rail — Latest (POSTS ki tartib: Sheri ki chosen top post pehle) */
-function renderRail(){
-  var html = "";
-  POSTS.forEach(function(p){
-    html += '<div class="rail-item"><h3><a href="'+PURL(p)+'">'+esc(PT(p))+'</a></h3><p><span class="rc">'+esc(SLABEL(sportOf(p.cat)))+'</span> • '+esc(PTIME(p))+'</p><a class="see-more" href="'+PURL(p)+'">'+esc(SEEMORE[LANG])+'<span class="sr-only">: '+esc(PT(p))+'</span></a></div>';
-  });
-  document.getElementById("railList").innerHTML = html;
-}
-
-/* headlines (POSTS ki tartib: Sheri ki chosen top post pehle) */
+/* headlines — newest 8 posts, hero post dobara nahi (hero cricket-only rule ke saath:
+   aaj Post 65 pehle, phir 63, 62, 61, 60, 59, 58, 57; purani posts /archive me hain) */
 function renderHeadlines(){
+  var hero = heroPost();
+  var list = POSTS.filter(function(p){ return !hero || p.id !== hero.id; }).slice(0, 8);
   var html = "";
-  POSTS.forEach(function(p){
+  list.forEach(function(p){
     html += '<div class="hl"><h3><a href="'+PURL(p)+'">'+esc(PT(p))+'</a></h3><p class="hl-meta"><span class="rc">'+esc(SLABEL(sportOf(p.cat)))+'</span> • '+esc(PTIME(p))+'</p><a class="see-more" href="'+PURL(p)+'">'+esc(SEEMORE[LANG])+'<span class="sr-only">: '+esc(PT(p))+'</span></a></div>';
   });
   document.getElementById("hlGrid").innerHTML = html;
 }
 
-/* sport sections */
+/* sport sections — har section me newest 6 posts (1 lead card + 5 side items);
+   chip filter par bhi zyada se zyada 6, neeche section page ka link. Purani posts
+   /cricket, /football aur archive pages par hain, homepage par poori list nahi. */
 function renderSections(){
   var html = "";
   SPORTS.forEach(function(s){
     var all = postsOf(s.key);
     if(!all.length) return;
     var f = SPORT_FILTER[s.key] || "all";
-    var list = f === "all" ? all : all.filter(function(p){ if(f==="fifa") return p.sub==="fifa"||p.sub==="world-cup"||p.sub==="worldcup"; if(f==="t20") return p.sub==="t20"||p.sub==="ilt20"; return p.sub === f; });
+    var filtered = f === "all" ? all : all.filter(function(p){ if(f==="fifa") return p.sub==="fifa"||p.sub==="world-cup"||p.sub==="worldcup"; if(f==="t20") return p.sub==="t20"||p.sub==="ilt20"; return p.sub === f; });
+    var list = filtered.slice(0, 6);
+    var sectionUrl = "/" + s.key;
+    var archiveUrl = "/archive/" + s.key;
+    var seeAllSport = LANG==="urdu" ? (s.key==="cricket" ? "تمام کرکٹ دیکھیں ←" : "تمام فٹ بال دیکھیں ←") : "See all " + s.key + " →";
+    var archiveLabel = LANG==="urdu" ? (s.key==="cricket" ? "کرکٹ آرکائیو ←" : "فٹ بال آرکائیو ←") : (s.label + " archive →");
+    var emptyLabel = LANG==="en" ? "No posts yet in this section" : LANG==="urdu" ? "اس سیکشن میں ابھی کوئی پوسٹ نہیں" : "Is section me abhi koi post nahi";
     html += '<section class="sport-sec" id="sec-'+s.key+'">'
-      + '<div class="sec-title"><h2>'+esc(SLABEL(s))+'</h2><a href="#sec-'+s.key+'">'+SEEALL[LANG]+'</a></div>';
-    if(!list.length){ html += '</section>'; return; }
+      + '<div class="sec-title"><h2>'+esc(SLABEL(s))+'</h2><a href="'+sectionUrl+'">'+SEEALL[LANG]+'</a></div>';
+    if(!list.length){
+      html += '<p style="color:var(--muted)">'+esc(emptyLabel)+' — <a href="'+archiveUrl+'">'+esc(archiveLabel)+'</a></p></section>';
+      return;
+    }
     var lead = list[0];
     html += '<div class="sport-grid">'
       +   '<article class="lead-card">'
@@ -284,19 +203,21 @@ function renderSections(){
       var p = list[i];
       html += '<a class="side-item" href="'+PURL(p)+'">'
         + '<img loading="lazy" src="'+PIMG(p)+'" alt="'+esc(PALT(p))+'">'
-        + '<span><h4>'+esc(PT(p))+'</h4><p>'+esc(PTIME(p))+DEMOSUF[LANG]+'</p></span>'
+        + '<span><h4>'+esc(PT(p))+'</h4><p>'+esc(PTIME(p))+'</p></span>'
         + '</a>';
     }
-    html += '</div></div></section>';
+    html += '</div></div>';
+    if(f !== "all") html += '<p style="margin:14px 0 0"><a href="'+sectionUrl+'">'+esc(seeAllSport)+'</a></p>';
+    html += '</section>';
   });
   document.getElementById("sections").innerHTML = html;
 }
 
-/* most popular — links hamesha POST_URL map se (PURL): No.1 post 1 (Day 2 stumps),
-   No.2 post 2 (Carrick → /man-utd-michael-carrick-reports),
-   No.3 post 3 (U19 → /pakistan-u19-vs-nepal-u19-group-a). Title se slug kabhi mat banao. */
-function renderPopular(){
-  var picks = [1, 2, 3];
+/* Editor's Picks — editorial picks, traffic se measured nahi, is liye naam bhi editorial hai:
+   Post 65 (Slavia upset), Post 61 (Waseem/Perera record stand), Post 50 (Pollard/Rashid records).
+   Links hamesha POST_URL map se (PURL); title se slug kabhi mat banao. */
+function renderEditorsPicks(){
+  var picks = [65, 61, 50];
   var html = "";
   picks.forEach(function(id, idx){
     var p = byId(id); if(!p) return;
@@ -307,11 +228,11 @@ function renderPopular(){
 
 function renderAll(){
   if(typeof POSTS==="undefined") return;
-  renderNav(); renderSubNav(); renderTicker(); renderLead(); renderHeadlines(); renderSections(); renderPopular();
+  renderNav(); renderSubNav(); renderLead(); renderHeadlines(); renderSections(); renderEditorsPicks();
 }
 
 /* reader */
-function ensureBodies(cb){ if(typeof PB!=="undefined"){ cb(); return; } var s=document.createElement("script"); s.src="https://cricgoals.online/posts-bodies.js?v=20261210a"; s.onload=cb; document.head.appendChild(s); }
+function ensureBodies(cb){ if(typeof PB!=="undefined"){ cb(); return; } var s=document.createElement("script"); s.src="https://cricgoals.online/posts-bodies.js?v=20261210b"; s.onload=cb; document.head.appendChild(s); }
 var dialog = document.getElementById("reader");
 function openPost(id){
   var p = byId(id); if(!p) return;
@@ -425,76 +346,20 @@ var UR_NOTE = "";
 ;
 
 /* ===== Urdu script translations: interface / static text ===== */
-var SPORT_UR = {cricket:"کرکٹ",psl:"پی ایس ایل",football:"فٹ بال",hockey:"ہاکی",tennis:"ٹینس",badminton:"بیڈمنٹن",kabaddi:"کبڈی / کشتی",boxing:"باکسنگ / ایم ایم اے",athletics:"ایتھلیٹکس"};
-var ALT_UR = {cricket:"کرکٹ اسٹیڈیم میں میچ اور ہجوم",psl:"پی ایس ایل میچ — کرکٹ اسٹیڈیم",football:"بڑا فٹ بال اسٹیڈیم",hockey:"فیلڈ ہاکی میچ",tennis:"ٹینس کھلاڑی سروس کرتے ہوئے",badminton:"بیڈمنٹن کورٹ میں کھلاڑی",kabaddi:"روایتی کھیل اور پہلوان",boxing:"باکسنگ اور ایم ایم اے تربیت",athletics:"ایتھلیٹکس ٹریک پر دوڑ"};
+var SPORT_UR = {cricket:"کرکٹ",football:"فٹ بال"};
+var ALT_UR = {cricket:"کرکٹ اسٹیڈیم میں میچ اور ہجوم",football:"بڑا فٹ بال اسٹیڈیم"};
 var TIME_UR = {"3 min parhai":"3 منٹ پڑھائی","4 min parhai":"4 منٹ پڑھائی","5 min parhai":"5 منٹ پڑھائی","6 min parhai":"6 منٹ پڑھائی"};
 var UI_FWD = {
-"Matches":"میچز","Series":"سیریز","Records aur Stats":"ریکارڈز اور اعداد و شمار","Terms aur Disclaimer":"شرائط اور دستبرداری",
+"Series":"سیریز","Records aur Stats":"ریکارڈز اور اعداد و شمار","Terms aur Disclaimer":"شرائط اور دستبرداری",
+"Editor ki Pasand":"ایڈیٹر کی پسند","Archive":"آرکائیو","Home":"ہوم",
 "Har wicket. Har goal.":"ہر وکٹ۔ ہر گول۔",
 "Cricket aur football ki khabrain, match previews, records aur analysis. Asli reporting, fans ke liye likhi hui.":"کرکٹ اور فٹبال کی خبریں، میچ پری ویوز، ریکارڈز اور تجزیے۔ اصل رپورٹنگ، شائقین کے لیے لکھی گئی۔",
 "Sections":"سیکشنز","Company":"کمپنی","Hamare Baare Me":"ہمارے بارے میں","Rabta":"رابطہ","Privacy Policy":"پرائیویسی پالیسی",
 "© 2026 CricGoals. Tamam huqooq mehfooz hain.":"© 2026 کرک گولز۔ تمام حقوق محفوظ ہیں۔",
-"Cric":"کرک","goals":"گولز","Cricgoals":"کرک گولز","Cricgoals — Demo":"کرک گولز — ڈیمو",
-"Bilkul Free — Koi Paywall Nahi":"بالکل مفت — کوئی پی وال نہیں","Search":"تلاش کریں",
-"Scores • Demo":"اسکور • ڈیمو","DEMO":"ڈیمو","Demo":"ڈیمو","Demo Post":"ڈیمو پوسٹ",
-"Ye website ka demo hai — neeche ki posts aur scores sirf misal hain. Asal posts aap ke approve karne ke baad, check ki hui khabron par lagengi.":"یہ ویب سائٹ کا ڈیمو ہے — نیچے کی پوسٹس اور اسکور صرف مثال ہیں۔ اصل پوسٹس آپ کے منظور کرنے کے بعد، جانچ کی ہوئی خبروں پر لگیں گی۔",
-"Search Results":"تلاش کے نتائج","✕ Search saaf karen":"✕ تلاش صاف کریں",
-"Cricket — Pakistan ke fans ke liye sab se bari khabar hamesha pehle. (Demo tasveer)":"کرکٹ — پاکستان کے شائقین کے لیے سب سے بڑی خبر ہمیشہ پہلے۔ (ڈیمو تصویر)",
-"Cricket • Bari Khabar":"کرکٹ • بڑی خبر",
-"Cricket aur football ke sab se bare stars — ek hi banner me. (Sheri ki bheji hui tasveer)":"کرکٹ اور فٹ بال کے سب سے بڑے ستارے — ایک ہی بینر میں۔ (شیری کی بھیجی ہوئی تصویر)",
-"Series ka poora schedule, team ka elan, aur wo 3 matches jo season ka rukh tay karenge — sab kuch ek hi jagah, asaan Roman Urdu me. Ye demo lead story hai; asal post official schedule check kar ke lagegi.":"سیریز کا مکمل شیڈول، ٹیم کا اعلان، اور وہ 3 میچز جو سیزن کا رخ طے کریں گے — سب کچھ ایک ہی جگہ، آسان اردو میں۔ یہ ڈیمو لیڈ اسٹوری ہے؛ اصل پوسٹ سرکاری شیڈول جانچ کر لگے گی۔",
-" — Demo Desk":" — ڈیمو ڈیسک"," — Demo Desk • ":" — ڈیمو ڈیسک • ",
-"Taza Tareen":"تازہ ترین","Headlines":"سرخیاں","See all →":"تمام دیکھیں ←","Most Popular":"سب سے مقبول",
-"Tareeqa":"طریقہ","Schedule":"شیڈول","CRICKET":"کرکٹ","FOOTBALL":"فٹ بال","HOCKEY":"ہاکی","TENNIS":"ٹینس","ATHLETICS":"ایتھلیٹکس",
-" Pakistan 287/6 (50 ov) vs Australia 201/4 (38 ov) — demo score":" پاکستان 287/6 (50 اوور) بمقابلہ آسٹریلیا 201/4 (38 اوور) — ڈیمو اسکور",
-" Aaj ka match 8:00 PM — demo fixture":" آج کا میچ رات 8:00 بجے — ڈیمو فکسچر",
-" World Cup 2026 tayyariyan jari — demo headline":" ورلڈ کپ 2026 کی تیاریاں جاری — ڈیمو سرخی",
-" Nations Cup: Pakistan ka agla match kal — demo fixture":" نیشنز کپ: پاکستان کا اگلا میچ کل — ڈیمو فکسچر",
-" Wimbledon draw ka elan jald — demo headline":" ومبلڈن ڈرا کا اعلان جلد — ڈیمو سرخی",
-" Arshad Nadeem ki tayyari jari — demo headline":" ارشد ندیم کی تیاری جاری — ڈیمو سرخی",
-"Kaam ka flow — step by step":"کام کا طریقہ — مرحلہ بہ مرحلہ",
-"Topic aap choose karenge":"موضوع آپ منتخب کریں گے","Roz / haftay me main taza matches aur topics ki list dunga — aap pasand karenge.":"روز / ہفتے میں میں تازہ میچز اور موضوعات کی فہرست دوں گا — آپ پسند کریں گے۔",
-"Main post likhunga":"میں پوسٹ لکھوں گا","Title, photo aur poori post Roman Urdu me tayyar kar ke aap ko dikhaoonga.":"عنوان، تصویر اور پوری پوسٹ اردو میں تیار کر کے آپ کو دکھاؤں گا۔",
-"Aap approve karenge":"آپ منظور کریں گے","“Theek hai” ya “ye badlo” — aap ke kehne ke baghair koi post live nahi hogi.":"“ٹھیک ہے” یا “یہ بدلو” — آپ کے کہنے کے بغیر کوئی پوسٹ لائیو نہیں ہوگی۔",
-"Post website par lagegi":"پوسٹ ویب سائٹ پر لگے گی","Approved post sahi sport section me lagegi — cricket wali cricket me, football wali football me.":"منظور شدہ پوسٹ صحیح اسپورٹس سیکشن میں لگے گی — کرکٹ والی کرکٹ میں، فٹ بال والی فٹ بال میں۔",
-"Report milegi":"رپورٹ ملے گی","Haftay baad main bataoonga konsi post sab se zyada parhi gayi, taake agli posts aur behtar hon.":"ہفتے بعد میں بتاؤں گا کون سی پوسٹ سب سے زیادہ پڑھی گئی، تاکہ اگلی پوسٹس اور بہتر ہوں۔",
-"Kis ka kya kaam":"کس کا کیا کام",
-"Sheri (aap):":"شیری (آپ):","Topic choose karna, post approve karna, aur final faisla — Public karna hai ya nahi.":"موضوع منتخب کرنا، پوسٹ منظور کرنا، اور حتمی فیصلہ — پبلک کرنا ہے یا نہیں۔",
-"Main (Muse):":"میں (Muse):","Research, post likhna, photo lagana, website update karna, schedule sambhalna.":"تحقیق، پوسٹ لکھنا، تصویر لگانا، ویب سائٹ اپڈیٹ کرنا، شیڈول سنبھالنا۔",
-"Waada:":"وعدہ:","Koi ghalat score ya jhooti khabar nahi — score aur facts check kar ke likhunga.":"کوئی غلط اسکور یا جھوٹی خبر نہیں — اسکور اور حقائق جانچ کر لکھوں گا۔",
-"Zaban:":"زبان:","Saari posts asaan Roman Urdu me, taake Pakistan ka har parhne wala samajh sake.":"ساری پوسٹس آسان اردو میں، تاکہ پاکستان کا ہر پڑھنے والا سمجھ سکے۔",
-"Har post ka format:":"ہر پوسٹ کا فارمیٹ:","Saaf title, bari photo, pehle paragraph me sab se bari khabar, key points box, aur aakhir me parhne walon se ek sawal.":"صاف عنوان، بڑی تصویر، پہلے پیراگراف میں سب سے بڑی خبر، اہم نکات کا باکس، اور آخر میں پڑھنے والوں سے ایک سوال۔",
-"Shuruaat ka mashwara:":"آغاز کا مشورہ:"," Shuru me haftay me 2–3 posts (har martaba alag sport), phir aadat ban jaye to roz 1 post. Jis sport ki posts zyada parhi jayen, us ki posts barha denge.":" شروع میں ہفتے میں 2–3 پوسٹس (ہر مرتبہ الگ کھیل)، پھر عادت بن جائے تو روز 1 پوسٹ۔ جس کھیل کی پوسٹس زیادہ پڑھی جائیں، اس کی پوسٹس بڑھا دیں گے۔",
-"Posting Schedule — Misal":"پوسٹنگ شیڈول — مثال",
-"Shuru me isi hafta-plan se 2–3 din chun kar post lagegi; jab roz 1 post shuru hogi to poora hafta yahi chalega. Bare tournament (PSL, World Cup) ke dino me schedule usi ke hisab se badal jayega.":"شروع میں اسی ہفتہ پلان سے 2–3 دن چن کر پوسٹ لگے گی؛ جب روز 1 پوسٹ شروع ہوگی تو پورا ہفتہ یہی چلے گا۔ بڑے ٹورنامنٹ (پی ایس ایل، ورلڈ کپ) کے دنوں میں شیڈول اسی کے حساب سے بدل جائے گا۔",
-"Pir (Mon)":"پیر (Mon)","Mangal (Tue)":"منگل (Tue)","Budh (Wed)":"بدھ (Wed)","Jumerat (Thu)":"جمعرات (Thu)","Juma (Fri)":"جمعہ (Fri)","Hafta (Sat)":"ہفتہ (Sat)","Itwar (Sun)":"اتوار (Sun)",
-"Cricket — weekend matches ka khulasa":"کرکٹ — ویک اینڈ میچز کا خلاصہ","Football — World Cup / league preview":"فٹ بال — ورلڈ کپ / لیگ پیش نظارہ","Hockey ya Tennis — bari khabar":"ہاکی یا ٹینس — بڑی خبر","Athletics / Khiladi Kahani":"ایتھلیٹکس / کھلاڑی کہانی","Cricket — weekend preview":"کرکٹ — ویک اینڈ پیش نظارہ","Kabaddi / Boxing — weekend special":"کبڈی / باکسنگ — ویک اینڈ اسپیشل","Sab sports — haftay ki top 5 khabrain":"تمام کھیل — ہفتے کی اہم 5 خبریں",
-"Ek zaroori baat: upar wali demo posts ke score aur waqiat misal ke liye hain. Asal website par sirf wohi khabar lagegi jo check ki hui ho — aur har post pehle aap ko dikha kar approve karwayi jayegi, bilkul aap ke purane usool ke mutabiq.":"ایک ضروری بات: اوپر والی ڈیمو پوسٹس کے اسکور اور واقعات مثال کے لیے ہیں۔ اصل ویب سائٹ پر صرف وہی خبر لگے گی جو جانچ کی ہوئی ہو — اور ہر پوسٹ پہلے آپ کو دکھا کر منظور کروائی جائے گی، بالکل آپ کے پرانے اصول کے مطابق۔",
-"Har khel, har khabar — asaan Roman Urdu me. Cricket pehle, lekin duniya bhar ke saare sports ek hi jagah.":"ہر کھیل، ہر خبر — آسان اردو میں۔ کرکٹ پہلے، لیکن دنیا بھر کے تمام کھیل ایک ہی جگہ۔",
-"Sports":"کھیل","Bare Tournaments":"بڑے ٹورنامنٹس","Website":"ویب سائٹ","Is Demo Ke Baare Me":"اس ڈیمو کے بارے میں",
-"FIFA World Cup":"فیفا ورلڈ کپ","Wimbledon":"ومبلڈن","Olympics":"اولمپکس","Kabaddi World Cup":"کبڈی ورلڈ کپ",
-"Posting Schedule":"پوسٹنگ شیڈول","Sab Se Upar ↑":"سب سے اوپر ↑",
-"Saari posts demo (misal) hain":"ساری پوسٹس ڈیمو (مثال) ہیں","Asal posts approval ke baad lagengi":"اصل پوسٹس منظوری کے بعد لگیں گی","Zaban: Roman Urdu":"زبان: اردو / رومن اردو","Bilkul free — koi paywall nahi":"بالکل مفت — کوئی پی وال نہیں",
-"Agla step: pehli asal post kis sport par ho? Aap batayen, main tayyar kar ke approval ke liye bhej dunga.":"اگلا قدم: پہلی اصل پوسٹ کس کھیل پر ہو؟ آپ بتائیں، میں تیار کر کے منظوری کے لیے بھیج دوں گا۔",
-"Is search me koi post nahi mili. Koi aur lafz try karen — masalan \"Cricket\", \"Pakistan\" ya \"Carrick\".":"اس تلاش میں کوئی پوسٹ نہیں ملی۔ کوئی اور لفظ آزمائیں — مثال کے طور پر “کرکٹ”، “پاکستان” یا “کیرک”۔",
-" Aaj ka match 7:30 PM — demo fixture":" آج کا میچ شام 7:30 بجے — ڈیمو فکسچر",
-" Haftay ke bare matches ka preview tayyar — demo headline":" ہفتے کے بڑے میچز کا پیش نظارہ تیار — ڈیمو سرخی",
-" Knockout stage shuru — demo headline":" ناک آؤٹ مرحلہ جاری — ڈیمو سرخی",
-"PREMIER LEAGUE":"پریمیئر لیگ","CHAMPIONS LEAGUE":"چیمپئنز لیگ",
-"Premier League":"پریمیئر لیگ","Champions League":"چیمپئنز لیگ",
-"Cricket — PSL / IPL khaas":"کرکٹ — پی ایس ایل / آئی پی ایل خصوصی",
-"Football — Champions League / La Liga kahani":"فٹ بال — چیمپئنز لیگ / لا لیگا کہانی",
-"Cricket — Test / ODI khaas":"کرکٹ — ٹیسٹ / ون ڈے خصوصی",
-"Cricket aur Football — haftay ki top 5 khabrain":"کرکٹ اور فٹ بال — ہفتے کی اہم 5 خبریں",
-"Cricket aur football — har league, har khabar, asaan zaban me.":"کرکٹ اور فٹ بال — ہر لیگ، ہر خبر، آسان زبان میں۔",
-"Bari Khabrain":"اہم خبریں",
-" — News Desk":" — نیوز ڈیسک"," — News Desk • ":" — نیوز ڈیسک • ",
-"Saud Shakeel, jis ke 93 ne Pakistan ki innings ko Rawalpindi me thaame rakha. (File tasveer: Wikimedia Commons)":"سعود شکیل، جن کے 93 نے راولپنڈی میں پاکستان کی اننگز کو تھامے رکھا۔ (فائل تصویر: Wikimedia Commons)",
-"Cricgoals Ke Baare Me":"کرک گولز کے بارے میں",
-"Sirf check ki hui khabar — reports ko reports likha jata hai":"صرف جانچ کی ہوئی خبر — رپورٹس کو رپورٹس لکھا جاتا ہے",
-"Har post publish hone se pehle approve hoti hai":"ہر پوسٹ شائع ہونے سے پہلے منظور ہوتی ہے",
-"Cricket aur football ki khabrain, publish se pehle check kar ke — English, Roman Urdu aur Urdu me.":"کرکٹ اور فٹ بال کی خبریں، اشاعت سے پہلے جانچ کر — انگریزی، رومن اردو اور اردو میں۔",
-"Ek zaroori baat: Cricgoals par har score aur kahani publish hone se pehle check hoti hai — aur jo cheez sirf report ho, use wazeh tor par report likha jata hai jab tak confirm na ho.":"ایک ضروری بات: کرک گولز پر ہر اسکور اور کہانی اشاعت سے پہلے جانچ ہوتی ہے — اور جو چیز صرف رپورٹ ہو، اسے واضح طور پر رپورٹ لکھا جاتا ہے جب تک تصدیق نہ ہو۔"
+"Cric":"کرک","Goals":"گولز","goals":"گولز","Cricgoals":"کرک گولز",
+"✕ Search saaf karen":"✕ تلاش صاف کریں",
+"Headlines":"سرخیاں","See all →":"تمام دیکھیں ←",
+" — News Desk":" — نیوز ڈیسک"," — News Desk • ":" — نیوز ڈیسک • "
 };
 
 ;
@@ -516,6 +381,11 @@ function addRec(en, ro, ur){
   GROUPS.forEach(function(g){ addRec(g.en, g.roman, g.ur); });
   addPostRecs();
   addRec("All", "Sab", "تمام");
+  addRec("ILT20 hub", "ILT20 hub", "آئی ایل ٹی 20 حب");
+  addRec("Standings, results and the playoff race from the ILT20 matches Cricgoals has covered.", "ILT20 ke un matches ki standings, results aur playoff race jinhen Cricgoals ne cover kiya hai.", "آئی ایل ٹی 20 کے ان میچز کی اسٹینڈنگز، نتائج اور پلے آف دوڑ جنہیں کرک گولز نے کور کیا ہے۔");
+  addRec("Test series", "Test series", "ٹیسٹ سیریز");
+  addRec("Pakistan vs Sri Lanka and New Zealand vs India — results, key performers and day-by-day reports.", "Pakistan vs Sri Lanka aur New Zealand vs India — results, key performers aur roz-ba-roz reports.", "پاکستان بمقابلہ سری لنکا اور نیوزی لینڈ بمقابلہ بھارت — نتائج، اہم کھلاڑی اور روز بہ روز رپورٹس۔");
+  addRec("Records and milestones from matches covered by Cricgoals, each linked to its match report.", "Cricgoals ke cover kiye gaye matches ke records aur milestones, har aik apni match report se linked.", "کرک گولز کے کور کیے گئے میچز کے ریکارڈز اور سنگ میل، ہر ایک اپنی میچ رپورٹ سے منسلک۔");
   addRec("Cricket and football stars collage — the site's main banner", "Cricket aur football stars ki collage — site ki main banner tasveer", "کرکٹ اور فٹ بال ستاروں کی کولاج — سائٹ کی مرکزی بینر تصویر");
   for(k in TIME_UR) addRec(TIME_EN[k] || k, k, TIME_UR[k]);
 })();
@@ -567,7 +437,7 @@ function styleSwitcher(){
 }
 function setLang(lang){
   if(lang==="urdu" && !document.getElementById("nastaliqCss")){ var _l=document.createElement("link"); _l.id="nastaliqCss"; _l.rel="stylesheet"; _l.href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap"; document.head.appendChild(_l); }
-  if(lang==="urdu" && typeof URP==="undefined"){ var _s=document.createElement("script"); _s.src="https://cricgoals.online/posts-ur.js?v=20261210a"; _s.onload=function(){ setLang("urdu"); }; document.head.appendChild(_s); return; }
+  if(lang==="urdu" && typeof URP==="undefined"){ var _s=document.createElement("script"); _s.src="https://cricgoals.online/posts-ur.js?v=20261210b"; _s.onload=function(){ setLang("urdu"); }; document.head.appendChild(_s); return; }
   if(lang === LANG){ styleSwitcher(); return; }
   LANG = lang;
   renderAll();
@@ -650,7 +520,13 @@ var SEARCH_PAGES = [
   {title:"About Us", url:"https://cricgoals.online/about", keys:"about us about cricgoals sheryar khan who we are"},
   {title:"Contact", url:"https://cricgoals.online/contact", keys:"contact email message form rabta"},
   {title:"Privacy Policy", url:"https://cricgoals.online/privacy", keys:"privacy policy cookies adsense google data"},
-  {title:"Terms & Disclaimer", url:"https://cricgoals.online/terms", keys:"terms disclaimer conditions"}
+  {title:"Terms & Disclaimer", url:"https://cricgoals.online/terms", keys:"terms disclaimer conditions"},
+  {title:"Cricket", url:"https://cricgoals.online/cricket", keys:"cricket ilt20 test series odi"},
+  {title:"Football", url:"https://cricgoals.online/football", keys:"football premier league champions league world cup"},
+  {title:"Archive", url:"https://cricgoals.online/archive", keys:"archive older posts purani posts"},
+  {title:"Records & Stats", url:"https://cricgoals.online/records", keys:"records stats milestones record"},
+  {title:"ILT20", url:"https://cricgoals.online/ilt20", keys:"ilt20 standings results playoff"},
+  {title:"Test Series", url:"https://cricgoals.online/series", keys:"test series pakistan sri lanka new zealand india"}
 ];
 runSearch = function(q, noScroll){
   q = (q || "").trim().toLowerCase();
@@ -730,24 +606,18 @@ var PG = {
   back: L3("← Back to home", "← Wapas — home page", "← واپس — ہوم پیج"),
   aboutTitle: L3("About Cricgoals", "Cricgoals ke baare me", "کرک گولز کے بارے میں"),
   aboutBody: [
-    L3("<h2>Who We Are</h2><p><strong>Cricgoals</strong> is an independent <strong>global sports news platform</strong> dedicated to cricket and football. We publish match reports, live scores, expert analysis and player profiles for fans in every corner of the world — clearly written, quickly updated, and always free to read.</p>",
-       "<h2>Hum Kaun Hain</h2><p><strong>Cricgoals</strong> ek azaad <strong>global sports news platform</strong> hai jo cricket aur football ke liye waqf hai. Hum duniya bhar ke fans ke liye match reports, live scores, tajziya aur player profiles publish karte hain — saaf tehreer, tez updates, aur hamesha bilkul free.</p>",
-       "<h2>ہم کون ہیں</h2><p><strong>کرک گولز</strong> ایک آزاد <strong>عالمی اسپورٹس نیوز پلیٹ فارم</strong> ہے جو کرکٹ اور فٹ بال کے لیے وقف ہے۔ ہم دنیا بھر کے شائقین کے لیے میچ رپورٹس، لائیو اسکورز، تجزیے اور کھلاڑیوں کے پروفائل شائع کرتے ہیں — صاف تحریر، تیز اپڈیٹس، اور ہمیشہ بالکل مفت۔</p>"),
-    L3("<p>Cricgoals was founded by <strong>Sheryar Khan</strong> with a simple conviction: great sports journalism should be open to everyone, everywhere. What began as one fan's passion for the game has grown into a platform followed by readers in countries across the world.</p>",
-       "<p>Cricgoals ko <strong>Sheryar Khan</strong> ne is yaqeen ke saath shuru kiya ke behtareen sports journalism har kisi ke liye, har jagah, khula hona chahiye. Jo cheez ek fan ke junoon se shuru hui, wo aaj ek aisa platform ban gayi hai jise duniya bhar ke mukhtalif mulkon ke parhne wale follow karte hain.</p>",
-       "<p>کرک گولز کو <strong>شیریار خان</strong> نے اس یقین کے ساتھ شروع کیا کہ بہترین اسپورٹس جرنلزم ہر کسی کے لیے، ہر جگہ، کھلا ہونا چاہیے۔ جو چیز ایک مداح کے جنون سے شروع ہوئی، وہ آج ایک ایسا پلیٹ فارم بن گئی ہے جسے دنیا بھر کے مختلف ملکوں کے قارئین فالو کرتے ہیں۔</p>"),
-    L3("<h2>What We Cover</h2><p>Our coverage spans the two games the world loves most. In <strong>cricket</strong>: international series, Test matches, ODIs and T20 internationals, and the world's leading leagues — including the PSL, IPL, Big Bash League, CPL, ILT20, BPL and WPL — together with the ICC Cricket World Cup, the T20 World Cup, the Champions Trophy and The Ashes. In <strong>football</strong>: the FIFA World Cup, the Premier League, La Liga and the UEFA Champions League. Alongside the news, our live scores service, match analysis and detailed player profiles keep fans connected to every turning point of every game.</p>",
-       "<h2>Hum Kya Cover Karte Hain</h2><p>Hamari coverage duniya ke do sab se pasandeeda khailon par hai. <strong>Cricket</strong> me: international series, Test matches, ODIs aur T20 internationals, aur duniya ki mashhoor leagues — PSL, IPL, Big Bash League, CPL, ILT20, BPL aur WPL — saath me ICC Cricket World Cup, T20 World Cup, Champions Trophy aur The Ashes. <strong>Football</strong> me: FIFA World Cup, Premier League, La Liga aur UEFA Champions League. Khabron ke saath saath hamari live scores service, match tajziya aur tafseeli player profiles fans ko har match ke har ahem mor se jode rakhte hain.</p>",
-       "<h2>ہم کیا کور کرتے ہیں</h2><p>ہماری کوریج دنیا کے دو سب سے پسندیدہ کھیلوں پر ہے۔ <strong>کرکٹ</strong> میں: بین الاقوامی سیریز، ٹیسٹ میچز، ون ڈے اور ٹی ٹوئنٹی انٹرنیشنل، اور دنیا کی مشہور لیگز — پی ایس ایل، آئی پی ایل، بگ بیش لیگ، سی پی ایل، آئی ایل ٹی ٹوئنٹی، بی پی ایل اور ڈبلیو پی ایل — ساتھ میں آئی سی سی کرکٹ ورلڈ کپ، ٹی ٹوئنٹی ورلڈ کپ، چیمپئنز ٹرافی اور دی ایشز۔ <strong>فٹ بال</strong> میں: فیفا ورلڈ کپ، پریمیئر لیگ، لا لیگا اور یوئیفا چیمپئنز لیگ۔ خبروں کے ساتھ ساتھ ہماری لائیو اسکورز سروس، میچ تجزیے اور تفصیلی کھلاڑی پروفائلز شائقین کو ہر میچ کے ہر اہم موڑ سے جوڑے رکھتے ہیں۔</p>"),
-    L3("<h2>Our Mission</h2><p>Our mission is simple: to make trustworthy, high-quality sports coverage available to every fan, free of charge and free of paywalls. We believe a fan in Karachi, London, Toronto or Sydney deserves the same fast, accurate and enjoyable reading experience — so we write in plain, clear language that puts the game first and respects the reader's time.</p>",
-       "<h2>Hamara Mission</h2><p>Hamara mission saada hai: har fan tak bharose ke qabil, aala mayaar ki sports coverage bilkul free pohchana — baghair kisi paywall ke. Hamara yaqeen hai ke Karachi, London, Toronto ya Sydney ka fan ek jaisi tez, durust aur dilchasp parhai ka haqdaar hai — is liye hum saada aur saaf zaban me likhte hain, jahan khail sab se pehle aur parhne wale ka waqt sab se ahem hota hai.</p>",
-       "<h2>ہمارا مشن</h2><p>ہمارا مشن سادہ ہے: ہر شائق تک قابلِ بھروسا، اعلیٰ معیار کی اسپورٹس کوریج بالکل مفت پہنچانا — بغیر کسی پے وال کے۔ ہمارا یقین ہے کہ کراچی، لندن، ٹورنٹو یا سڈنی کا شائق ایک جیسی تیز، درست اور دلچسپ پڑھائی کا حق دار ہے — اس لیے ہم سادہ اور صاف زبان میں لکھتے ہیں، جہاں کھیل سب سے پہلے اور قاری کا وقت سب سے اہم ہوتا ہے۔</p>"),
-    L3("<h2>Our Editorial Standards</h2><p>Accuracy comes first. Scores, fixtures and facts are checked against official sources before anything is published, and if we ever get something wrong, we correct it openly. We report fairly and without bias: facts are kept separate from opinion, and confirmed news is never mixed with rumour. Where a story rests on a source, we say so — our readers should always know what is established, and what is not yet confirmed.</p>",
-       "<h2>Hamare Tahreeri Usool</h2><p>Durustgi sab se pehle hai. Scores, fixtures aur facts publish hone se pehle official sources se check kiye jate hain, aur agar kabhi ghalti ho jaye to hum use khule tor par durust karte hain. Hum insaf ke saath aur baghair tarafdaari ke report karte hain: facts ko raye se alag rakha jata hai, aur confirm khabar ko afwah ke saath kabhi nahi milaya jata. Jahan kahani kisi source par mabni ho, hum ye batate hain — hamare parhne walon ko hamesha pata hona chahiye ke kya sabit hai aur kya abhi confirm nahi.</p>",
-       "<h2>ہمارے ادارتی معیار</h2><p>درستگی سب سے پہلے ہے۔ اسکورز، فکسچرز اور حقائق شائع ہونے سے پہلے سرکاری ذرائع سے چیک کیے جاتے ہیں، اور اگر کبھی غلطی ہو جائے تو ہم اسے کھلے طور پر درست کرتے ہیں۔ ہم انصاف کے ساتھ اور بغیر طرف داری کے رپورٹ کرتے ہیں: حقائق کو رائے سے الگ رکھا جاتا ہے، اور تصدیق شدہ خبر کو افواہ کے ساتھ کبھی نہیں ملایا جاتا۔ جہاں کہانی کسی ذریعے پر مبنی ہو، ہم یہ بتاتے ہیں — ہمارے قارئین کو ہمیشہ معلوم ہونا چاہیے کہ کیا ثابت ہے اور کیا ابھی تصدیق شدہ نہیں۔</p>"),
-    L3("<h2>Languages</h2><p>Sport is a global language, and so is Cricgoals. Every part of the site — scores, headlines, articles and player profiles — is available in <strong>three languages: English, Roman Urdu and Urdu</strong>, so that fans across South Asia, the worldwide South Asian diaspora, and readers everywhere else can follow the game in the language they are most comfortable with. Use the language switcher at the top of any page to change language at any time.</p>",
-       "<h2>Zabanen</h2><p>Khail ek aalmi zaban hai, aur Cricgoals bhi. Site ka har hissa — scores, headlines, mazameen aur player profiles — <strong>teen zabanon me dastiyab hai: English, Roman Urdu aur Urdu</strong>, taake South Asia ke fans, duniya bhar me abad South Asian diaspora, aur har jagah ke parhne wale usi zaban me khail follow kar saken jis me unhen sab se zyada asani ho. Kisi bhi page ke upar diye gaye language switcher se jab chahen zaban badal lein.</p>",
-       "<h2>زبانیں</h2><p>کھیل ایک عالمی زبان ہے، اور کرک گولز بھی۔ سائٹ کا ہر حصہ — اسکورز، سرخیاں، مضامین اور کھلاڑی پروفائلز — <strong>تین زبانوں میں دستیاب ہے: انگریزی، رومن اردو اور اردو</strong>، تاکہ جنوبی ایشیا کے شائقین، دنیا بھر میں آباد جنوبی ایشیائی برادری، اور ہر جگہ کے قارئین اسی زبان میں کھیل کو فالو کر سکیں جس میں انہیں سب سے زیادہ آسانی ہو۔ کسی بھی پیج کے اوپر دیے گئے زبان کے سوئچر سے جب چاہیں زبان بدل لیں۔</p>")
+    L3("<h2>Who We Are</h2><p><strong>Cricgoals</strong> is a cricket and football website. We publish match reports, match previews and analysis, with English as the default language and Roman Urdu and Urdu versions available through the language switcher.</p><p>Articles are published under the byline Sheryar Khan. Our sourcing, checking and corrections approach is set out in our <a href=\"https://cricgoals.online/editorial-policy\">Editorial &amp; Corrections Policy</a>.</p>",
+       "<h2>Hum Kaun Hain</h2><p><strong>Cricgoals</strong> cricket aur football ki website hai. Hum match reports, match previews aur analysis publish karte hain; English default language hai aur Roman Urdu aur Urdu versions language switcher se milte hain.</p><p>Articles Sheryar Khan ke byline se publish hote hain. Sources, checking aur corrections ka tareeqa hamari <a href=\"https://cricgoals.online/editorial-policy\">Editorial &amp; Corrections Policy</a> mein hai.</p>",
+       "<h2>ہم کون ہیں</h2><p><strong>کرک گولز</strong> کرکٹ اور فٹ بال کی ویب سائٹ ہے۔ ہم میچ رپورٹس، میچ پری ویوز اور تجزیے شائع کرتے ہیں؛ انگریزی بنیادی زبان ہے اور رومن اردو اور اردو ورژن زبان کے سوئچر سے ملتے ہیں۔</p><p>مضامین شیریار خان کے نام سے شائع ہوتے ہیں۔ ذرائع، جانچ اور تصحیح کا طریقہ ہماری <a href=\"https://cricgoals.online/editorial-policy\">ادارتی و تصحیحی پالیسی</a> میں ہے۔</p>"),
+    L3("<h2>What We Cover</h2><p>Cricgoals covers cricket and football only. Cricket coverage focuses on selected international series and tournaments, youth and A-team tournaments, and franchise leagues we are actively following, such as the ILT20. Football coverage focuses on selected club and international football, including the Premier League, the UEFA Champions League and World Cup qualifying and tournament coverage.</p><p>We do not cover every match, league or competition, and Cricgoals does not currently provide a live-scores service or a player-profile database.</p>",
+       "<h2>Hum Kya Cover Karte Hain</h2><p>Cricgoals sirf cricket aur football cover karta hai. Cricket coverage selected international series aur tournaments, youth aur A-team tournaments, aur un franchise leagues par hai jinhein hum actively follow kar rahe hain, jaise ILT20. Football coverage selected club aur international football par hai, jin mein Premier League, UEFA Champions League aur World Cup qualifying aur tournament coverage shamil hai.</p><p>Hum har match, league ya competition cover nahi karte, aur Cricgoals is waqt live-scores service ya player-profile database faraham nahi karta.</p>",
+       "<h2>ہم کیا کور کرتے ہیں</h2><p>کرک گولز صرف کرکٹ اور فٹ بال کور کرتا ہے۔ کرکٹ کوریج منتخب بین الاقوامی سیریز اور ٹورنامنٹس، یوتھ اور اے ٹیم ٹورنامنٹس، اور ان فرنچائز لیگز پر ہے جنہیں ہم فعال طور پر فالو کر رہے ہیں، جیسے آئی ایل ٹی 20۔ فٹ بال کوریج منتخب کلب اور بین الاقوامی فٹ بال پر ہے، جن میں پریمیئر لیگ، یوئیفا چیمپئنز لیگ اور ورلڈ کپ کوالیفائنگ اور ٹورنامنٹ کوریج شامل ہے۔</p><p>ہم ہر میچ، لیگ یا مقابلہ کور نہیں کرتے، اور کرک گولز اس وقت لائیو اسکورز سروس یا کھلاڑی پروفائل ڈیٹا بیس فراہم نہیں کرتا۔</p>"),
+    L3("<h2>Our Editorial Standards</h2><p>We check scores, dates, names and other key facts against official or other reputable sources before publication. Unconfirmed news is labelled as a report and the reporting source is named. When we make a material mistake, we correct the article and note the correction.</p>",
+       "<h2>Hamare Tahreeri Usool</h2><p>Hum scores, dates, names aur doosre ahem facts publish karne se pehle official ya doosre bharose ke sources se check karte hain. Confirm na hone wali khabar ko report likha jata hai aur reporting source ka naam diya jata hai. Ahem ghalti ho to article durust kar ke correction note kiya jata hai.</p>",
+       "<h2>ہمارے ادارتی معیار</h2><p>ہم اسکورز، تاریخیں، نام اور دیگر اہم حقائق شائع کرنے سے پہلے سرکاری یا دیگر قابلِ بھروسا ذرائع سے چیک کرتے ہیں۔ غیر تصدیق شدہ خبر کو رپورٹ لکھا جاتا ہے اور رپورٹنگ ذریعے کا نام دیا جاتا ہے۔ اہم غلطی ہو تو مضمون درست کر کے تصحیح درج کی جاتی ہے۔</p>"),
+    L3("<h2>Languages</h2><p>English is the default language on Cricgoals. Roman Urdu and Urdu versions are available through the language switcher at the top of the page. The three versions are translations of the same coverage.</p>",
+       "<h2>Zabanen</h2><p>Cricgoals par English default language hai. Roman Urdu aur Urdu versions page ke upar language switcher se milte hain. Teeno versions aik hi coverage ke tarjume hain.</p>",
+       "<h2>زبانیں</h2><p>کرک گولز پر انگریزی بنیادی زبان ہے۔ رومن اردو اور اردو ورژن پیج کے اوپر زبان کے سوئچر سے ملتے ہیں۔ تینوں ورژن ایک ہی کوریج کے ترجمے ہیں۔</p>")
   ],
   contactTitle: L3("Contact", "Rabta karen", "رابطہ کریں"),
   contactIntro: L3("Have a question, a correction, or a topic you want us to cover? Send a message with the form below and we will get back to you.",
@@ -777,8 +647,7 @@ var PG = {
 };
 var PAGE_OPEN = null;
 function homeEls(){
-  return [document.querySelector(".ticker"), document.querySelector(".demo-strip"),
-          document.querySelector("main")];
+  return [document.querySelector("main")];
 }
 function renderPages(){
   document.getElementById("aboutTitle").textContent = pick(PG.aboutTitle);

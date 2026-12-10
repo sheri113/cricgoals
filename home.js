@@ -311,7 +311,7 @@ function renderAll(){
 }
 
 /* reader */
-function ensureBodies(cb){ if(typeof PB!=="undefined"){ cb(); return; } var s=document.createElement("script"); s.src="https://cricgoals.online/posts-bodies.js?v=20261209a"; s.onload=cb; document.head.appendChild(s); }
+function ensureBodies(cb){ if(typeof PB!=="undefined"){ cb(); return; } var s=document.createElement("script"); s.src="https://cricgoals.online/posts-bodies.js?v=20261210a"; s.onload=cb; document.head.appendChild(s); }
 var dialog = document.getElementById("reader");
 function openPost(id){
   var p = byId(id); if(!p) return;
@@ -567,7 +567,7 @@ function styleSwitcher(){
 }
 function setLang(lang){
   if(lang==="urdu" && !document.getElementById("nastaliqCss")){ var _l=document.createElement("link"); _l.id="nastaliqCss"; _l.rel="stylesheet"; _l.href="https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu:wght@400;500;600;700&display=swap"; document.head.appendChild(_l); }
-  if(lang==="urdu" && typeof URP==="undefined"){ var _s=document.createElement("script"); _s.src="https://cricgoals.online/posts-ur.js?v=20261209a"; _s.onload=function(){ setLang("urdu"); }; document.head.appendChild(_s); return; }
+  if(lang==="urdu" && typeof URP==="undefined"){ var _s=document.createElement("script"); _s.src="https://cricgoals.online/posts-ur.js?v=20261210a"; _s.onload=function(){ setLang("urdu"); }; document.head.appendChild(_s); return; }
   if(lang === LANG){ styleSwitcher(); return; }
   LANG = lang;
   renderAll();

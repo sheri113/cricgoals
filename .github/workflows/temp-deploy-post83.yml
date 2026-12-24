@@ -23,20 +23,22 @@ jobs:
           if [ -f khel-ki-duniya/khel-ki-duniya.html ]; then mv -f khel-ki-duniya/khel-ki-duniya.html index.html; rmdir khel-ki-duniya 2>/dev/null || true; fi
           if [ -f khel-ki-duniya.html ]; then mv -f khel-ki-duniya.html index.html; fi
           rm -rf _deploy "$ZIP" .github/workflows/temp-deploy-post83.yml
+          SLUG=sydney-sixers-vs-melbourne-renegades-fraser-mcgurk-fastest-bbl-century
           test -f index.html
           test ! -e khel-ki-duniya.html
           test ! -e khel-ki-duniya
+          test -f "$SLUG.html"
           echo "Sitemap URLs: $(grep -c '<loc>' sitemap.xml)"
           test "$(grep -c '<loc>' sitemap.xml)" = "101"
-          grep -q "sydney-sixers-coach-backs-fraser-mcgurk-despite-bbl-slump" sitemap.xml
+          grep -q "$SLUG" sitemap.xml
           echo "Hero 83 files:"
-          ls -l posts/sydney-sixers-coach-backs-fraser-mcgurk-despite-bbl-slump-real-photo*
-          test -f posts/sydney-sixers-coach-backs-fraser-mcgurk-despite-bbl-slump.html
+          ls -l posts/$SLUG-real-photo*
           echo "Homepage Post 83 check:"
-          grep -n "sydney-sixers-coach-backs-fraser-mcgurk-despite-bbl-slump" index.html | head -n 20
+          grep -n "$SLUG" index.html | head -n 20
           echo "Archive check:"
-          ls -l archive.html
-          grep -i -n "82\|post-82" archive.html | head -n 50 || true
+          ls -l archive.html posts-data.js
+          grep -n "$SLUG" archive.html posts-data.js | head -n 20 || true
+          head -c 3000 posts-data.js; echo
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A

@@ -1,0 +1,39 @@
+name: Deploy Temp Post 83
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unpack and publish Post 83
+        run: |
+          set -e
+          ZIP=cricgoals-post83-deploy-2026-12-24.zip
+          unzip -l "$ZIP"
+          rm -rf _deploy
+          mkdir _deploy
+          unzip -q "$ZIP" -d _deploy
+          find _deploy -type f | sort
+          SRC=$(dirname "$(find _deploy -name sitemap.xml | head -n 1)")
+          echo "Source directory: $SRC"
+          cp -a "$SRC"/. ./
+          if [ -f khel-ki-duniya.html ]; then mv -f khel-ki-duniya.html index.html; fi
+          rm -rf _deploy "$ZIP" .github/workflows/temp-deploy-post83.yml
+          test -f index.html
+          test ! -f khel-ki-duniya.html
+          echo "Sitemap URLs: $(grep -c '<loc>' sitemap.xml)"
+          test "$(grep -c '<loc>' sitemap.xml)" = "101"
+          echo "Hero 83 files:"
+          ls -l images/*83*
+          echo "Archive/homepage checks:"
+          grep -i -n "82" archive.html posts.html index.html 2>/dev/null | head -n 50 || true
+          grep -i -n "83" index.html | head -n 50 || true
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish Post 83"
+          git push

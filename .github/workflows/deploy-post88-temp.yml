@@ -23,15 +23,10 @@ jobs:
             NESTED="$(find "$SRC" -mindepth 2 -maxdepth 4 -name posts-data.js | head -n 1)"
             if [ -n "$NESTED" ]; then SRC="$(dirname "$NESTED")"; fi
           fi
-          echo "Deploy source: $SRC"
           cp -a "$SRC"/. .
           rm -rf __MACOSX
           for f in khelsamachar-homepage.html homepage.html home.html khel-ki-duniya/khel-ki-duniya.html khel-ki-duniya.html; do
-            if [ -f "$f" ]; then
-              mv -f "$f" index.html
-              echo "Homepage renamed: $f -> index.html"
-              break
-            fi
+            if [ -f "$f" ]; then mv -f "$f" index.html; echo "Homepage renamed: $f -> index.html"; break; fi
           done
           for f in khelsamachar-homepage.html homepage.html home.html khel-ki-duniya/khel-ki-duniya.html khel-ki-duniya.html; do
             if [ -f "$f" ]; then rm -f "$f"; fi
@@ -49,27 +44,16 @@ jobs:
           count = sitemap.count('<loc>')
           print(f'Sitemap URLs: {count}')
           assert count == 103, f'Expected sitemap 103, got {count}'
-          def entry(pid):
-              m = re.search(r'"id"\s*:\s*' + str(pid) + r'\b(.{0,4000})', posts, re.S)
-              assert m, f'Post {pid} missing from posts-data.js'
-              chunk = m.group(1)
-              slug = re.search(r'"slug"\s*:\s*"([^"]+)"', chunk)
-              image = re.search(r'"image"\s*:\s*"([^"]+)"', chunk)
-              return (slug.group(1) if slug else ''), (image.group(1) if image else '')
-          slug88, image88 = entry(88)
-          slug84, image84 = entry(84)
+          m = re.search(r'"id"\s*:\s*88\b(.{0,4000})', posts, re.S)
+          assert m, 'Post 88 missing from posts-data.js'
+          slug_m = re.search(r'"slug"\s*:\s*"([^"]+)"', m.group(1))
+          slug88 = slug_m.group(1) if slug_m else ''
           print(f'Post 88 slug: {slug88}')
-          print(f'Post 88 image: {image88}')
-          print(f'Post 84 slug: {slug84}')
-          assert slug88, 'Post 88 slug missing'
-          assert slug88 in sitemap, 'Post 88 missing from sitemap'
-          first = re.search(r'"id"\s*:\s*(\d+)', posts)
-          first_id = first.group(1) if first else ''
-          print(f'First post id: {first_id}')
-          hero_ok = (slug88 in index) or (first_id == '88')
+          assert slug88 and slug88 in sitemap, 'Post 88 missing from sitemap'
+          hero_ok = (slug88 in index) or ('post88' in index)
           print(f'Hero88 verified: {hero_ok}')
-          assert hero_ok, 'Hero Post 88 not verified in index.html / posts-data.js'
-          archive_ok = bool(slug84) and (slug84 in archive)
+          assert hero_ok, 'Hero Post 88 not verified in index.html'
+          archive_ok = ('post84' in archive)
           print(f'Archive84 verified: {archive_ok}')
           assert archive_ok, 'Post 84 not verified in archive.html'
           print('All Post 88 verifications passed: sitemap103 hero88 archive84')

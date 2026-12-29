@@ -28,7 +28,7 @@ jobs:
           done
           if [ -d khel-ki-duniya ]; then rmdir khel-ki-duniya 2>/dev/null || true; fi
           test -f index.html
-          test -f posts/ptv-vs-ogdcl-babar-azam-century-vain-presidents-cup-opening-round.html
+          test -f ptv-vs-ogdcl-babar-azam-century-vain-presidents-cup-opening-round.html
           python3 - <<'PY'
           import pathlib, re
           def read(p):

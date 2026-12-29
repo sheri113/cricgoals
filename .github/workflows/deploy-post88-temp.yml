@@ -1,0 +1,84 @@
+name: Deploy Temp Post 88
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy Post 88
+        run: |
+          set -euxo pipefail
+          ZIP="_deploy/cricgoals-post88-deploy-2026-12-29.zip"
+          test -f "$ZIP"
+          unzip -l "$ZIP"
+          rm -rf _deploy_extracted
+          mkdir -p _deploy_extracted
+          unzip -o "$ZIP" -d _deploy_extracted
+          find _deploy_extracted -type f | sort
+          SRC="_deploy_extracted"
+          if [ ! -f "$SRC/posts-data.js" ] && [ ! -f "$SRC/sitemap.xml" ]; then
+            NESTED="$(find "$SRC" -mindepth 2 -maxdepth 4 -name posts-data.js | head -n 1)"
+            if [ -n "$NESTED" ]; then SRC="$(dirname "$NESTED")"; fi
+          fi
+          echo "Deploy source: $SRC"
+          cp -a "$SRC"/. .
+          rm -rf __MACOSX
+          for f in khelsamachar-homepage.html homepage.html home.html khel-ki-duniya/khel-ki-duniya.html khel-ki-duniya.html; do
+            if [ -f "$f" ]; then
+              mv -f "$f" index.html
+              echo "Homepage renamed: $f -> index.html"
+              break
+            fi
+          done
+          for f in khelsamachar-homepage.html homepage.html home.html khel-ki-duniya/khel-ki-duniya.html khel-ki-duniya.html; do
+            if [ -f "$f" ]; then rm -f "$f"; fi
+          done
+          if [ -d khel-ki-duniya ]; then rmdir khel-ki-duniya 2>/dev/null || true; fi
+          test -f index.html
+          python3 - <<'PY'
+          import pathlib, re
+          def read(p):
+              return pathlib.Path(p).read_text(errors='ignore')
+          posts = read('posts-data.js')
+          index = read('index.html')
+          archive = read('archive.html')
+          sitemap = read('sitemap.xml')
+          count = sitemap.count('<loc>')
+          print(f'Sitemap URLs: {count}')
+          assert count == 103, f'Expected sitemap 103, got {count}'
+          def entry(pid):
+              m = re.search(r'"id"\s*:\s*' + str(pid) + r'\b(.{0,4000})', posts, re.S)
+              assert m, f'Post {pid} missing from posts-data.js'
+              chunk = m.group(1)
+              slug = re.search(r'"slug"\s*:\s*"([^"]+)"', chunk)
+              image = re.search(r'"image"\s*:\s*"([^"]+)"', chunk)
+              return (slug.group(1) if slug else ''), (image.group(1) if image else '')
+          slug88, image88 = entry(88)
+          slug84, image84 = entry(84)
+          print(f'Post 88 slug: {slug88}')
+          print(f'Post 88 image: {image88}')
+          print(f'Post 84 slug: {slug84}')
+          assert slug88, 'Post 88 slug missing'
+          assert slug88 in sitemap, 'Post 88 missing from sitemap'
+          first = re.search(r'"id"\s*:\s*(\d+)', posts)
+          first_id = first.group(1) if first else ''
+          print(f'First post id: {first_id}')
+          hero_ok = (slug88 in index) or (first_id == '88')
+          print(f'Hero88 verified: {hero_ok}')
+          assert hero_ok, 'Hero Post 88 not verified in index.html / posts-data.js'
+          archive_ok = bool(slug84) and (slug84 in archive)
+          print(f'Archive84 verified: {archive_ok}')
+          assert archive_ok, 'Post 84 not verified in archive.html'
+          print('All Post 88 verifications passed: sitemap103 hero88 archive84')
+          PY
+          rm -rf _deploy _deploy_extracted
+          rm -f .github/workflows/deploy-post88-temp.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Publish Post 88"
+          git push

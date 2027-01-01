@@ -40,10 +40,10 @@ jobs:
           assert len(new) == 104, f'Expected 104 sitemap URLs, got {len(new)}'
           added = [u for u in new if u not in old]
           print('New sitemap URLs:', added)
-          slug = 'mitchell-marsh-leaves-ipl-signs-hyderabad-kingsmen-psl'
+          slug = 'pakistan-new-zealand-3rd-t20i-abandoned-rain-series-tied'
           assert any(slug in u for u in added), 'Post 91 slug not in new sitemap URLs'
           assert os.path.exists(slug + '.html'), 'Post 91 page missing'
-          assert os.path.exists('posts/post91.html'), 'posts/post91.html missing'
+          assert os.path.exists('posts/post91-graphic.jpg'), 'Post 91 graphic missing'
           for f in ['index.html', 'home.js', 'posts-data.js']:
               print(f, 'contains Post 91 slug:', slug in read(f), '| post91:', 'post91' in read(f).lower())
           assert slug in read('home.js') or slug in read('posts-data.js') or 'post91' in read('home.js').lower(), 'Post 91 hero not found in home.js/posts-data.js'

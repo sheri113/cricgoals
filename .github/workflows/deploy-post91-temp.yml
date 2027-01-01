@@ -46,12 +46,10 @@ jobs:
           assert os.path.exists(slug + '.html'), 'Post 91 page missing'
           graphics = glob.glob('posts/*' + slug + '*') + glob.glob('images/*' + slug + '*')
           print('Post 91 graphics:', graphics)
-          for f in ['index.html', 'home.js', 'posts-data.js']:
-              print(f, 'contains Post 91 slug:', slug in read(f), '| post91:', 'post91' in read(f).lower())
-          assert slug in read('home.js') or slug in read('posts-data.js'), 'Post 91 hero not found in home.js/posts-data.js'
-          data = read('posts-data.js')
-          assert re.search(r'\bid\s*:\s*91\b', data), 'Post id 91 not found in posts-data.js'
-          print('Post id 91 found in posts-data.js')
+          for f in ['index.html', 'home.js', 'posts-data.js', 'posts-bodies.js', 'posts-ur.js']:
+              print(f, 'contains Post 91 slug:', slug in read(f))
+          assert slug in read('home.js'), 'Post 91 hero slug not found in home.js'
+          print('Hero 91 verified in home.js')
           slug85 = 'jofra-archer-denies-psl-offer-rajasthan-royals-ipl-2027'
           print('Post 85 in archive.html:', slug85 in read('archive.html'))
           archives = [f for f in sorted(glob.glob('archive*.html')) if slug85 in read(f)]

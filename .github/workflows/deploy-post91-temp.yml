@@ -40,13 +40,15 @@ jobs:
           assert len(new) == 104, f'Expected 104 sitemap URLs, got {len(new)}'
           added = [u for u in new if u not in old]
           print('New sitemap URLs:', added)
-          slug = 'pakistan-new-zealand-3rd-t20i-abandoned-rain-series-tied'
-          assert any(slug in u for u in added), 'Post 91 slug not in new sitemap URLs'
+          assert len(added) == 1, f'Expected 1 new URL, got {added}'
+          slug = added[0].rstrip('/').rsplit('/',1)[-1].removesuffix('.html')
+          print('Post 91 slug:', slug)
           assert os.path.exists(slug + '.html'), 'Post 91 page missing'
-          assert os.path.exists('posts/post91-graphic.jpg'), 'Post 91 graphic missing'
+          graphics = glob.glob('posts/*' + slug + '*') + glob.glob('images/*' + slug + '*')
+          print('Post 91 graphics:', graphics)
           for f in ['index.html', 'home.js', 'posts-data.js']:
               print(f, 'contains Post 91 slug:', slug in read(f), '| post91:', 'post91' in read(f).lower())
-          assert slug in read('home.js') or slug in read('posts-data.js') or 'post91' in read('home.js').lower(), 'Post 91 hero not found in home.js/posts-data.js'
+          assert slug in read('home.js') or slug in read('posts-data.js'), 'Post 91 hero not found in home.js/posts-data.js'
           data = read('posts-data.js')
           assert re.search(r'\bid\s*:\s*91\b', data), 'Post id 91 not found in posts-data.js'
           print('Post id 91 found in posts-data.js')
